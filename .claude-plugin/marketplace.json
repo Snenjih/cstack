@@ -1,0 +1,11 @@
+{
+  "name": "cstack",
+  "owner": { "name": "Snenjih" },
+  "plugins": [
+    {
+      "name": "cstack",
+      "source": "./",
+      "description": "Mein persönlicher Dev-Stack für Claude Code."
+    }
+  ]
+}
