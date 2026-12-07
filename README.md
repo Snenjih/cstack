@@ -87,6 +87,7 @@ Er zeigt eine Intent-Karte und wartet auf dein OK (bei freigegebener Spec oder T
 | [`in-your-own-words`](./skills/in-your-own-words/SKILL.md) | du vermutest, dass der Agent abgedriftet ist |
 | [`bro`](./skills/bro/SKILL.md) | du die letzte Antwort nicht verstanden hast |
 | [`principles`](./skills/principles/SKILL.md) | Entscheidungen eine benannte Regel brauchen |
+| [`principle-never-block-on-the-human`](./skills/principle-never-block-on-the-human/SKILL.md) | (lädt der Agent selbst) er bei Umkehrbarem nachfragen würde |
 
 </details>
 
