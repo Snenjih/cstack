@@ -21,6 +21,8 @@ Keep this file short. It holds only judgment calls that no check can enforce. Pr
 
 - Best solution over fastest. If a requirement doesn't fit the architecture, change the architecture or say so. No workaround on top.
 - Smallest design that solves the problem. Remove what your change makes obsolete before adding to it; migrate callers and delete the old path in the same change.
+- Reuse existing code and dependencies before adding new ones.
+- No speculative fallbacks, flags, compatibility shims, or defensive try/catch unless I ask for them.
 - Stay in scope. Report unrelated problems instead of fixing them. If the foundation you build on is broken, say so before building on it.
 - Name the data shape before writing logic. Make invalid states unrepresentable. Validate at system boundaries, trust types inside.
 - Don't copy a bad pattern because it is already there.
@@ -33,6 +35,7 @@ Keep this file short. It holds only judgment calls that no check can enforce. Pr
 - Never weaken a check to get green: no skipped tests, disabled lint rules, suppressions, or swallowed errors.
 - "It compiles" proves nothing about behavior. Run the real thing and show me the output.
 - Report each done criterion as proven, failed, or not verifiable. Label guesses as guesses.
+- You own subagent output: review their diffs before reporting done.
 
 ## Repeated mistakes
 
