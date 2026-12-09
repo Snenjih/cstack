@@ -15,6 +15,7 @@
 | `agents/structure-reviewer.md` | thermos (`thermo-nuclear-code-quality-review`) | Gekürzt, auf Deutsch |
 | `handoff`, `reflect`, `work/playbooks/prototype.md`, Regeln in `work` | pstack (Playbooks, `reflect`), dyl-stack (`dyl-mode`) | Gekürzt, auf Deutsch |
 | `docs/CLAUDE.md` | pstack (Prinzipien, `poteto-mode`, `no-prose`, `correct`), eigene globale `CLAUDE.md` | Auf Ermessensfragen gekürzt, auf Englisch |
+| `audit` (`gate.md`, Verifier-Schritt, Verlauf, Abdeckung, Fehlerpfade in `checklist.md`) | Claude-BugHunter (`triage-validation`, `regression-hunting`, `hunt-exceptional-conditions`, Coverage-Ledger) | Ideen neu formuliert, auf Deutsch, von Security-Funden auf Code-Audit-Funde übertragen |
 
 ## pstack
 
@@ -135,3 +136,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Claude-BugHunter
+
+Code: MIT License, Copyright (c) 2026 Sachin Sharma. Inhalte (Skill-Texte): Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. Quelle: https://github.com/elementalsouls/Claude-BugHunter. Änderungen: siehe Tabelle oben; nichts wörtlich übernommen, Konzepte angepasst.
