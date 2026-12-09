@@ -50,7 +50,7 @@ Lies die Datei und folge ihr, ohne darauf zu warten, dass der Nutzer sie nennt:
 | Geteilte Schnittstellen oder Datenformate | `../blast-radius/SKILL.md` |
 | Riskante Änderung vor dem Abschluss | `../interrogate/SKILL.md` |
 | Vor der Abnahme | `../deslop/SKILL.md` |
-| PR-Beschreibung schreiben | `../pr/SKILL.md` |
+| PR-Beschreibung schreiben | `../pr/description.md` |
 | Fehler zum zweiten Mal | `../correct/SKILL.md` vorschlagen |
 
 ## Entscheidungsprotokoll

@@ -18,7 +18,7 @@
 | `handoff`, `reflect`, `work/playbooks/prototype.md`, Regeln in `work` | pstack (Playbooks, `reflect`), dyl-stack (`dyl-mode`) | Gekürzt, auf Deutsch |
 | `docs/CLAUDE.md` | pstack (Prinzipien, `poteto-mode`, `no-prose`, `correct`), eigene globale `CLAUDE.md` | Auf Ermessensfragen gekürzt, auf Englisch |
 | `audit` (`gate.md`, Verifier-Schritt, Verlauf, Abdeckung, Fehlerpfade in `checklist.md`) | Claude-BugHunter (`triage-validation`, `regression-hunting`, `hunt-exceptional-conditions`, Coverage-Ledger) | Ideen neu formuliert, auf Deutsch, von Security-Funden auf Code-Audit-Funde übertragen |
-| `skills/pr` | mattpocock/skills (`pr`), dessen Darstellungsauswahl aus `show-me` von Dex Horthy (Humanlayer) | Gekürzt, auf Deutsch, neu formuliert |
+| `skills/pr` | mattpocock/skills (`pr`), dessen Darstellungsauswahl aus `show-me` von Dex Horthy (Humanlayer); pstack (`make-pr-easy-to-review`) | Zusammengelegt, gekürzt, auf Deutsch, Konfliktprüfung und Freigaberegeln ergänzt |
 | `work/playbooks/bugfix.md`, Zusätze in `agents/verifier.md`, `audit`, `to-spec`, `to-concept`, `grill-me`, `reflect/writing.md`, Expand–Contract | mattpocock/skills (`diagnosing-bugs`, `code-review`, `improve-codebase-architecture`, `codebase-design`, `to-spec`, `to-tickets`, `wayfinder`, `domain-modeling`, `implement-spec`, `writing-for-agents`) | Einzelne Ideen, neu formuliert, auf Deutsch |
 | Zusätze in `verify-setup` (mit `feature-example.md`), `work/playbooks/performance.md` | pstack (`create-verification-skill`, `maintain-verification-skill`, `benchmark-checklist`) | Gekürzt, auf Deutsch |
 | Regelweise Umstellung in `guard` | cloudflare/oxlint-config (`migrate-oxlint-config`, Apache-2.0) | Nur das Vorgehen, neu formuliert |
