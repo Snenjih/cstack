@@ -79,7 +79,7 @@ Er zeigt eine Intent-Karte und wartet auf dein OK (bei freigegebener Spec oder T
 | [`how`](./skills/how/SKILL.md) | du wissen willst, wie etwas funktioniert |
 | [`why`](./skills/why/SKILL.md) | du wissen willst, warum es so gebaut ist |
 | [`audit`](./skills/audit/SKILL.md) | das ganze Projekt auf Architektur, Duplikate und Slop geprüft werden soll |
-| [`pr`](./skills/pr/SKILL.md) | (lädt der Agent selbst) eine PR-Beschreibung geschrieben wird |
+| [`pr`](./skills/pr/SKILL.md) | ein PR erstellt, leicht prüfbar gemacht oder auf Konflikte geprüft werden soll |
 | [`deslop`](./skills/deslop/SKILL.md) | der aktuelle Diff aufgeräumt werden soll |
 | [`interrogate`](./skills/interrogate/SKILL.md) | Agents versuchen sollen, deine Änderung zu brechen |
 | [`blast-radius`](./skills/blast-radius/SKILL.md) | du wissen willst, was woanders kaputtgehen kann |
@@ -106,6 +106,7 @@ feature:       /cstack:work Füge Dark Mode hinzu. Fertig, wenn alle Ansichten u
 untersuchen:   /cstack:work Warum startet die App so langsam? Noch nichts ändern.
 ausarbeiten:   /cstack:grill-me Sync zwischen Geräten
 audit:         /cstack:audit src-tauri
+pr:            /cstack:pr mach den PR leicht prüfbar
 gegenprüfung:  /cstack:interrogate
 wiederholung:  /cstack:correct Agents umgehen ständig den API-Client
 steuern:       subtract before you add, lösch zuerst die alten Adapter
