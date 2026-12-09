@@ -75,6 +75,7 @@ Er zeigt eine Intent-Karte und wartet auf dein OK (bei freigegebener Spec oder T
 | [`to-spec`](./skills/to-spec/SKILL.md) | daraus ein Arbeitsauftrag am Stück werden soll |
 | [`architect`](./skills/architect/SKILL.md) | Typen und Modulgrenzen vor dem Code stehen sollen |
 | [`arena`](./skills/arena/SKILL.md) | mehrere Lösungen gegeneinander antreten sollen |
+| [`statechart`](./skills/statechart/SKILL.md) | Zustände, Abläufe oder Architektur als Diagramm gezeichnet werden sollen |
 | [`how`](./skills/how/SKILL.md) | du wissen willst, wie etwas funktioniert |
 | [`why`](./skills/why/SKILL.md) | du wissen willst, warum es so gebaut ist |
 | [`audit`](./skills/audit/SKILL.md) | das ganze Projekt auf Architektur, Duplikate und Slop geprüft werden soll |
