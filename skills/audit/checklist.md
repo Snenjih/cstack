@@ -6,7 +6,9 @@
 - Keine Stilfragen. Keine Funde ist ein gültiges Ergebnis.
 - Es gelten `../principles/SKILL.md`.
 
-**Fundformat:** Titel | Schwere (hoch/mittel/niedrig) | Belege | Schaden | Ursache | Umbau | Aufwand (S/M/L) | Risiko | Leitplanke (Lint, Typ, Test)
+**Fundformat:** Titel | Schwere (hoch/mittel/niedrig) | Belege | Schaden | Ursache | Umbau | Aufwand (S/M/L) | Risiko | Leitplanke (Lint, Typ, Test) | Status (bestätigt, herabgestuft, widerlegt; setzt der Prüfer)
+
+Melde am Ende außerdem, welche Abschnitte du in welchen Modulen geprüft hast und wo nichts gefunden wurde.
 
 ## A. Architektur und Grenzen
 - Schichten: UI mit Fachlogik oder Datenzugriff, Fachlogik mit Framework-Typen, Aufrufe an der Schicht vorbei
@@ -59,6 +61,7 @@ Berichte Anzahl je Klasse; ausführlich nur 3 und 4. Doc-Kommentare mit Rechtfer
 - Externe Daten ohne Parsen an der Grenze
 - Verschluckte Fehler, leeres `catch`, `except Exception`, stille Standardwerte, nur geloggt statt behandelt
 - Zustände, die nicht existieren dürften, aber darstellbar sind
+- Fehlerpfade, die offen versagen oder Interna preisgeben: Auth- oder Rechteprüfung, die bei einer Exception durchläuft; Standardwert "erlaubt" bei Parse-Fehlern; Stacktraces, Pfade oder SQL in Antworten an Clients
 - Nicht abgebrochene Tasks, Listener ohne Abmeldung, Races, halb angewendete Schreibvorgänge
 
 ## G. Tests und Leitplanken
