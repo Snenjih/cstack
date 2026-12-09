@@ -5,4 +5,4 @@
 - **CLI / TUI:** eigene `tmux`-Session, `send-keys` und `capture-pane`; Exit-Code und erzeugte Dateien prüfen.
 - **API / Service:** echte HTTP-Aufrufe gegen die gestartete Instanz, Datenbankzustand prüfen.
 - **Library:** kleines Skript, das die öffentliche API wie ein Anwender nutzt.
-- **Swift / macOS / iOS:** auf diesem Linux-VPS nicht bedienbar. Nur plattformunabhängige Pakete testen, den Rest als nicht prüfbar ausweisen.
+- **Swift / macOS / iOS:** nur auf macOS bedienbar (`uname` prüfen): `xcodebuild test` mit XCUITest, für iOS der Simulator über `xcrun simctl`. Unter Linux nur plattformunabhängige Pakete testen, den Rest als nicht prüfbar ausweisen.

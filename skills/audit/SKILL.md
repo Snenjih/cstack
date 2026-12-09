@@ -15,7 +15,9 @@ Erst nur analysieren. Ändere keinen Code.
 
 Lies `.cstack/project.md` und `CLAUDE.md`. Erhebe: Module und ihre Abhängigkeiten, Zeilen je Datei, Dateien pro Ordner, die 20 größten Dateien, die am häufigsten geänderten (`git log --since=6.months --name-only`), Dateien, die oft gemeinsam geändert werden. Nutze Werkzeuge ohne Eingriff ins Projekt, etwa `jscpd`, `knip`, `madge`, `dependency-cruiser`, `cargo machete`, `cargo tree -d`, `vulture`. Vor einem Download fragen. Nicht Gemessenes nennen.
 
-Gibt es ein früheres `docs/audit/*.md`, lies dessen Zahlen und Fundliste für den Vergleich in Schritt 4.
+Gibt es ein früheres `docs/audit/*.md`, lies dessen Zahlen und Fundliste für den Vergleich in Schritt 4, dazu die verworfenen Verdächte und vom Nutzer abgelehnten Umbauten. Sie werden nur neu gemeldet, wenn sich der Beleg geändert hat, mit Hinweis darauf.
+
+Ohne vorgegebenen Schwerpunkt gehen die häufig geänderten Bereiche vor: dort zahlt sich ein Umbau aus.
 
 Zähle außerdem die Kommentare, ohne etwas ins Projekt zu schreiben: `python3 <Ordner dieses Skills>/../guard/comments.py` listet ohne Ausgangsstand jede Datei mit ihrer Anzahl.
 
@@ -44,4 +46,4 @@ Starte danach je Fund mit Schwere hoch (höchstens 15) einen `verifier`-Agenten 
 
 ## 5. Weiter
 
-Zeig die Kurzfassung und frag, was angegangen wird. Ausarbeiten mit `../grilling/SKILL.md`, festhalten mit `../to-concept/SKILL.md` oder `../to-spec/SKILL.md`, beheben mit `../work/SKILL.md`, einen Fund nach dem anderen, Verhalten vorher festgehalten.
+Zeig die Kurzfassung und frag, was angegangen wird. Lehnt der Nutzer einen Umbau mit dauerhaftem Grund ab, trag Fund und Grund im Bericht ein. Ausarbeiten mit `../grilling/SKILL.md`, festhalten mit `../to-concept/SKILL.md` oder `../to-spec/SKILL.md`, beheben mit `../work/SKILL.md`, einen Fund nach dem anderen, Verhalten vorher festgehalten.

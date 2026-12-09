@@ -8,4 +8,4 @@ Durchsuche diese Session nach: Korrekturen des Nutzers, mühsam gefundenen Befeh
 
 Behalte nur, was in sechs Monaten noch gilt und das Verhalten eines künftigen Agents ändert. Was ein Lint, Typ oder Skript erzwingen kann, gehört nach `../correct/SKILL.md` und nicht in Text. Projektwissen gehört in die `CLAUDE.md` oder den verify-Skill des Projekts, Allgemeines in cstack.
 
-Zeig Angenommen (Problem, Änderung, Zieldatei), Verworfen (Grund) und Offen. Warte auf ein OK. Ändere nie die Kopie im Plugin-Cache, sondern `~/projekte/cstack`.
+Zeig Angenommen (Problem, Änderung, Zieldatei), Verworfen (Grund) und Offen. Warte auf ein OK. Ändere nie die Kopie im Plugin-Cache, sondern den Git-Checkout von cstack; findest du ihn nicht, frag. Beim Ändern von Skills oder `CLAUDE.md` gilt `writing.md`.

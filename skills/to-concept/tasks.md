@@ -2,6 +2,12 @@
 
 Nur auf ausdrücklichen Wunsch. Offene Entscheidungen, die einen Task betreffen, zuerst klären.
 
+## Schnitt freigeben
+
+Bevor Dateien entstehen: zeig je Task Titel, Voraussetzungen und was danach funktioniert. Frag, ob Größe und Abhängigkeiten stimmen, und warte auf ein OK.
+
+Refactoring, das die eigentliche Änderung leicht macht, kommt als eigener Task zuerst. Eine breite mechanische Änderung (Umbenennung, geteilter Typ), die nicht in durchgehende Stücke passt, wird Expand–Contract: ein Task stellt das Neue daneben, je ein Task zieht eine Gruppe von Aufrufern um, der letzte löscht das Alte und setzt alle vorigen voraus.
+
 Ordner `docs/tasks/phase-<N>-<slug>/`, ein Task je Datei `T<N><nn>-<slug>.md`, ein Task je Session. Detailliert nur die nächste Phase ausarbeiten, spätere grob lassen.
 
 ## Phasen-README

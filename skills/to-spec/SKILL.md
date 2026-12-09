@@ -20,7 +20,7 @@ Nichts muss erraten werden. Ein kleines Feature hat typischerweise 150 bis 250 Z
 ## Vorgehen
 
 1. **Untersuchen.** Lies Konzept und betroffenen Code, bei mehreren Bereichen mit parallelen Agents: vorhandene Bausteine, echte Namen, Build-Ziele, Testmuster. Bei Problemen messen statt vermuten.
-2. **Offenes zuerst.** Nenne Entscheidungen, die weder Gespräch noch Code beantworten. Sind es viele, empfiehl `/cstack:grill-me`.
+2. **Offenes zuerst.** Nenne die geplanten Prüfstellen und Entscheidungen, die weder Gespräch noch Code beantworten. Sind es viele, empfiehl `/cstack:grill-me`.
 3. **Schreiben** nach `template.md`, Abschnitt für Abschnitt in `docs/specs/<name-kebab>.md`.
 4. **Zwei Reviews durch frische Agents:** Faktencheck gegen den Code; Kaltstart ("Wo müsstest du raten? Welches Fertig-Kriterium ist nicht prüfbar? Welches Verhalten fehlt in den Paketen?"). Funde beheben.
 5. **Freigabe.** Zeig Pfad, Pakete, Annahmen und Offenes. Setz den Status erst nach dem OK auf `freigegeben` und nenne den Start:

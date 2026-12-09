@@ -27,6 +27,6 @@ Nummerierte Abschnitte mit `§`-Verweisen. Weggelassen wird nur, was wirklich ni
 
 **§9 Test- und Absicherungsstrategie**, inklusive Leitplanken gegen Rückfall
 
-**§10 Offene Punkte**, je mit Empfehlung
+**§10 Offene Punkte:** getrennt in **Fragen** (jetzt scharf formulierbar, je mit Empfehlung und Weg zur Antwort: Gespräch, Recherche, Prototyp oder Handarbeit) und **noch unklar** (absehbar, aber noch nicht als Frage fassbar; nicht vorab zerlegen)
 
 **Danach:** Risiken und Gegenmaßnahmen, verworfene Varianten mit Grund, Glossar, Verweise und Doku-Pflege, Anhänge (Tabellen, Schemas)

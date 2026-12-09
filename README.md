@@ -17,7 +17,7 @@ Mein Problem mit Agents: Je größer die Codebase, desto öfter baut ein Fehler 
 /plugin install cstack@cstack
 ```
 
-Zum Ausprobieren ohne Installation: `claude --plugin-dir ~/projekte/cstack`. Auto-Update einmal pro Gerät aktivieren: `/plugin` → Marketplaces → `cstack` → Enable auto-update.
+Zum Ausprobieren ohne Installation: `claude --plugin-dir <Pfad zum cstack-Checkout>`. Auto-Update einmal pro Gerät aktivieren: `/plugin` → Marketplaces → `cstack` → Enable auto-update.
 
 ## Loslegen
 
@@ -79,6 +79,7 @@ Er zeigt eine Intent-Karte und wartet auf dein OK (bei freigegebener Spec oder T
 | [`how`](./skills/how/SKILL.md) | du wissen willst, wie etwas funktioniert |
 | [`why`](./skills/why/SKILL.md) | du wissen willst, warum es so gebaut ist |
 | [`audit`](./skills/audit/SKILL.md) | das ganze Projekt auf Architektur, Duplikate und Slop geprüft werden soll |
+| [`pr`](./skills/pr/SKILL.md) | (lädt der Agent selbst) eine PR-Beschreibung geschrieben wird |
 | [`deslop`](./skills/deslop/SKILL.md) | der aktuelle Diff aufgeräumt werden soll |
 | [`interrogate`](./skills/interrogate/SKILL.md) | Agents versuchen sollen, deine Änderung zu brechen |
 | [`blast-radius`](./skills/blast-radius/SKILL.md) | du wissen willst, was woanders kaputtgehen kann |
