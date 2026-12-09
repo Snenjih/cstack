@@ -10,7 +10,8 @@
 | `deslop` | pstack (`comment-sicko`, `no-comments`), cursor-team-kit (`deslop`) | Zusammengelegt |
 | `grilling`, `grill-me`, `to-spec` | mattpocock/skills @ b2fb441 | `to-spec` schreibt lokal statt in den Issue-Tracker |
 | `to-spec`, `to-concept` (Neufassung) | eigene Formate aus Ciel und Regie-utils | Auf mattpocock `to-spec` aufbauend ersetzt |
-| `principles`, `in-your-own-words`, `work/playbooks/{investigation,performance,large}.md` | pstack (Prinzipien, `figure-it-out`, `show-me-your-work`) | Zehn Prinzipien in einer Datei, gekürzt, auf Deutsch |
+| `principle-guard-the-context-window`, `principle-encode-lessons-in-structure` | pstack (Prinzipien) | Auf Deutsch, Guard-Regel aus dünner Vorlage neu ausformuliert |
+| `principles`, `in-your-own-words`, `work/playbooks/{investigation,performance,large}.md` | pstack (Prinzipien, `figure-it-out`, `show-me-your-work`) | Siebzehn Prinzipien in einer Datei, gekürzt, auf Deutsch |
 | `principle-never-block-on-the-human` | pstack (Prinzipien) | Entscheidungsprotokoll ergänzt |
 | `agents/structure-reviewer.md` | thermos (`thermo-nuclear-code-quality-review`) | Gekürzt, auf Deutsch |
 | `handoff`, `reflect`, `work/playbooks/prototype.md`, Regeln in `work` | pstack (Playbooks, `reflect`), dyl-stack (`dyl-mode`) | Gekürzt, auf Deutsch |
