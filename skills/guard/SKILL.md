@@ -9,7 +9,7 @@ disable-model-invocation: true
 1. **Bestand aufnehmen.** Sprachen, Paketmanager, vorhandene Lint-, Format-, Typ- und Testbefehle, CI. Vorhandene Werkzeuge behalten.
 2. **Lies `languages.md`** und führe die vorgeschlagenen Regeln einmal aus, um die Zahl bestehender Verstöße zu messen.
 3. **Plan zeigen und auf OK warten:** Regeln, neue Abhängigkeiten, Verstöße im Bestand, Inhalt von `check.sh`, Laufzeit.
-4. **Bestand nicht blockieren.** Gibt es viele Altverstöße, darf der Check nur bei neuen scheitern (Baseline des Werkzeugs oder nur geänderte Dateien). Keine massenhaften Unterdrückungen.
+4. **Bestand nicht blockieren.** Gibt es viele Altverstöße, darf der Check nur bei neuen scheitern (Baseline des Werkzeugs oder nur geänderte Dateien). Keine massenhaften Unterdrückungen. Kann das Werkzeug beides nicht, schalte die scheiternden Regeln sichtbar in der Konfiguration ab und committe diesen grünen Stand. Danach je Regel ein Schritt: einschalten und Funde beheben, oder mit Begründung neben der Konfiguration aus lassen. Gehört in den Plan aus Schritt 3.
 5. **Kommentar-Sperre** (Standard, abwählbar): kopiere `comments.py` nach `.cstack/`, erzeuge mit `python3 .cstack/comments.py --baseline` den Ausgangsstand und rufe in `check.sh` auf:
 
        echo "<sha256>  .cstack/comments.py" | sha256sum -c --quiet

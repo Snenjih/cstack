@@ -20,6 +20,8 @@ Module, Besitzer des States, Grenzen, Datenfluss, Invarianten, verworfene Varian
 
 ## Sicherheitsregeln
 ## Datenmodell
+Typen, Zustände oder Schemas aus einem Prototyp dürfen als gekürztes Snippet hinein, mit Herkunft.
+
 ## Verhalten
 Je Bereich nummeriert und beobachtbar: Auslöser, Ablauf, Ergebnis, genaue Texte, Standardwerte, Zeiten, Schwellen. ASCII-Skizze für jede neue Oberfläche.
 
@@ -37,6 +39,9 @@ Mit Zahlen als Leistungsziele
 Echte, geprüfte Namen und Pfade; Neues als "neu" markiert; Build-Ziele, Registrierungen, Schemas, Migrationen, externe Programme, Texte und Sprachen
 
 ## Algorithmen im Detail
+## Prüfstellen
+An welchen Schnittstellen das Verhalten getestet wird: vorhandene vor neuen, so weit außen und so wenige wie möglich. Dazu vorhandene Tests als Muster.
+
 ## Arbeitspakete
 Reihenfolge = Abhängigkeit. Jedes ein durchgehend prüfbares Stück für höchstens eine Session.
 

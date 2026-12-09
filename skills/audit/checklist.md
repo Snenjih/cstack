@@ -34,6 +34,9 @@ Melde am Ende außerdem, welche Abschnitte du in welchen Modulen geprüft hast u
 - Zu viel: Interface mit einer Implementierung, Wrapper mit einem Aufrufer, durchreichende Schichten, Konfiguration, die niemand setzt
 - Breite Schnittstellen: Aufrufer müssen Reihenfolgen oder Interna kennen; viele boolesche Parameter
 - Interna werden von außen importiert, keine öffentliche Oberfläche je Modul
+- Löschtest: Verschwindet mit dem Modul auch die Komplexität, war es Durchreiche. Taucht sie bei den Aufrufern wieder auf, trägt es etwas
+- Eine austauschbare Schnittstelle lohnt erst, wenn zwei Umsetzungen sie nutzen (etwa Produktion und Test)
+- Zur Schnittstelle zählt alles, was Aufrufer wissen müssen: Typen, Invarianten, Reihenfolge, Fehler, Konfiguration
 
 ## D. Slop und toter Code
 - Unbenutzte Exporte, Dateien, Abhängigkeiten, Feature-Flags; auskommentierter Code
