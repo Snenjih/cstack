@@ -88,6 +88,8 @@ Er zeigt eine Intent-Karte und wartet auf dein OK (bei freigegebener Spec oder T
 | [`bro`](./skills/bro/SKILL.md) | du die letzte Antwort nicht verstanden hast |
 | [`principles`](./skills/principles/SKILL.md) | Entscheidungen eine benannte Regel brauchen |
 | [`principle-never-block-on-the-human`](./skills/principle-never-block-on-the-human/SKILL.md) | (lädt der Agent selbst) er bei Umkehrbarem nachfragen würde |
+| [`principle-guard-the-context-window`](./skills/principle-guard-the-context-window/SKILL.md) | (lädt der Agent selbst) der Kontext sich mit Rohdaten füllt |
+| [`principle-encode-lessons-in-structure`](./skills/principle-encode-lessons-in-structure/SKILL.md) | (lädt der Agent selbst) dieselbe Korrektur zum zweiten Mal fällig wird |
 
 </details>
 
@@ -115,18 +117,22 @@ steuern:       subtract before you add, lösch zuerst die alten Adapter
 
 ## Prinzipien
 
-Zehn Regeln in [`principles`](./skills/principles/SKILL.md). Du kannst sie beim Namen nennen.
+Siebzehn Regeln in [`principles`](./skills/principles/SKILL.md). Du kannst sie beim Namen nennen.
 
 <details>
-<summary>Alle zehn</summary>
+<summary>Alle siebzehn</summary>
 
 | Gruppe | Prinzipien |
 |---|---|
-| Architektur | Foundational Thinking, Model the Domain, Redesign from First Principles, Boundary Discipline, Type System Discipline |
+| Architektur | Foundational Thinking, Model the Domain, Redesign from First Principles, Boundary Discipline, Type System Discipline, Make Operations Idempotent, Separate Before Serializing Shared State |
+| Fehlersuche | Fix Root Causes |
 | Gegen Fehlerketten | Attack the Premise, Subtract Before You Add, Migrate Callers Then Delete |
+| Ausführung | Laziness Protocol, Sequence Verifiable Units, Prove It Works, Explain the Number |
 | Qualität | Minimize Reader Load, Test Behavior Not Implementation |
 
 </details>
+
+Dazu drei Regeln als eigene Skills, die der Agent selbst lädt: `principle-never-block-on-the-human`, `principle-guard-the-context-window` und `principle-encode-lessons-in-structure`.
 
 ## Der Stop-Hook
 

@@ -35,7 +35,7 @@ Lies das passende und lege seine Schritte als Aufgabenliste an:
 `playbooks/prototype.md` (offene Design-Entscheidung per Wegwerf-Varianten klären),
 `playbooks/large.md` (große oder mehrteilige Aufgaben, auch wenn nichts anderes passt).
 
-Beim Entwerfen und Refactoren gelten die Regeln in `../principles/SKILL.md`.
+Beim Entwerfen, Refactoren und Debuggen gelten die Regeln in `../principles/SKILL.md`; die Playbooks nennen sie an den Schritten, an denen sie greifen. Fließen große Ausgaben in den Kontext, gilt `../principle-guard-the-context-window/SKILL.md`. Wiederholt sich eine Korrektur, gilt `../principle-encode-lessons-in-structure/SKILL.md`.
 
 ## Skills nach Lage
 
@@ -84,4 +84,4 @@ Nach dem OK: Lokales und Umkehrbares sofort tun. Vorher fragen bei Unumkehrbarem
 2. Bei nicht trivialen Änderungen: starte den Agent `cstack:verifier` mit der bestätigten Karte und dem Diff-Bereich, ohne deine eigene Einschätzung. Ändert sich die Struktur spürbar, parallel dazu `cstack:structure-reviewer`.
 3. Behebe alle Funde und prüfe erneut.
 4. Aktualisiere betroffene Docs und `CLAUDE.md` im selben Zug: der neue Fakt ersetzt den alten, keine Verlaufsnotizen.
-5. Berichte pro Kriterium: **bewiesen** (mit Befehl und Ausgabe), **nicht erfüllt** oder **nicht prüfbar** (mit Grund). "Kompiliert" beweist kein Verhalten.
+5. Berichte pro Kriterium: **bewiesen** (mit Befehl und Ausgabe), **nicht erfüllt** oder **nicht prüfbar** (mit Grund). "Kompiliert" beweist kein Verhalten. Nenne die Prinzipien, die eine Entscheidung geändert haben, und welche.
