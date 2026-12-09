@@ -13,6 +13,7 @@
 | `principle-guard-the-context-window`, `principle-encode-lessons-in-structure` | pstack (Prinzipien) | Auf Deutsch, Guard-Regel aus dünner Vorlage neu ausformuliert |
 | `principles`, `in-your-own-words`, `work/playbooks/{investigation,performance,large}.md` | pstack (Prinzipien, `figure-it-out`, `show-me-your-work`) | Siebzehn Prinzipien in einer Datei, gekürzt, auf Deutsch |
 | `principle-never-block-on-the-human` | pstack (Prinzipien) | Entscheidungsprotokoll ergänzt |
+| `statechart` | pstack (`statechart`) | Nur Darstellungsregeln (Zustandsnamen, Kantenlimit, Regionen, Markierungen) übernommen, TLA+/Lean-Tooling weggelassen, auf Mermaid reduziert, auf Deutsch |
 | `agents/structure-reviewer.md` | thermos (`thermo-nuclear-code-quality-review`) | Gekürzt, auf Deutsch |
 | `handoff`, `reflect`, `work/playbooks/prototype.md`, Regeln in `work` | pstack (Playbooks, `reflect`), dyl-stack (`dyl-mode`) | Gekürzt, auf Deutsch |
 | `docs/CLAUDE.md` | pstack (Prinzipien, `poteto-mode`, `no-prose`, `correct`), eigene globale `CLAUDE.md` | Auf Ermessensfragen gekürzt, auf Englisch |
