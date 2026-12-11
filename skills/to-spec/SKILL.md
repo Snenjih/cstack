@@ -26,3 +26,4 @@ Nichts muss erraten werden. Ein kleines Feature hat typischerweise 150 bis 250 Z
 5. **Freigabe.** Zeig Pfad, Pakete, Annahmen und Offenes. Setz den Status erst nach dem OK auf `freigegeben` und nenne den Start:
 
        /cstack:work docs/specs/<name>.md
+       /cstack:orchestrate docs/specs/<name>.md   (mit Subagents)

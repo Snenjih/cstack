@@ -59,6 +59,8 @@ Er zeigt eine Intent-Karte und wartet auf dein OK (bei freigegebener Spec oder T
                   →  /cstack:to-spec     →  /cstack:work <spec>
 ```
 
+Mit Subagents statt in einer Session: [`/cstack:orchestrate`](./skills/orchestrate/SKILL.md) mit Spec, Task oder Phase.
+
 ## Skills
 
 <details>
@@ -67,6 +69,7 @@ Er zeigt eine Intent-Karte und wartet auf dein OK (bei freigegebener Spec oder T
 | Skill | Nimm ihn, wenn |
 |---|---|
 | [`work`](./skills/work/SKILL.md) | etwas gebaut, geändert oder untersucht werden soll |
+| [`orchestrate`](./skills/orchestrate/SKILL.md) | Agents eine Spec, Phase oder große Aufgabe abarbeiten sollen, wo sicher auch parallel |
 | [`setup`](./skills/setup/SKILL.md) | cstack in einem Projekt neu ist |
 | [`guard`](./skills/guard/SKILL.md) | ein Projekt harte Lints und Checks braucht |
 | [`verify-setup`](./skills/verify-setup/SKILL.md) | Agents die App wirklich bedienen sollen |

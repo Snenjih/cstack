@@ -31,4 +31,4 @@ Ordner `docs/tasks/phase-<N>-<slug>/`, ein Task je Datei `T<N><nn>-<slug>.md`, e
 Jeder Task endet lauffähig. Schneide durchgehende Stücke, nicht Schichten.
 
 ## Fortschritt
-Eine Tabelle in `docs/tasks/ROADMAP.md`: ID, Beschreibung, Voraussetzung, Status (☐ offen, 🔄 in Arbeit, ✅ fertig, ⊘ verworfen mit Grund). Nur dort steht der Status. "Mach weiter" heißt: nächsten offenen Task mit erfüllten Voraussetzungen nehmen und mit `../work/SKILL.md` umsetzen.
+Eine Tabelle in `docs/tasks/ROADMAP.md`: ID, Beschreibung, Voraussetzung, Status (☐ offen, 🔄 in Arbeit, ✅ fertig, ⊘ verworfen mit Grund). Nur dort steht der Status. "Mach weiter" heißt: nächsten offenen Task mit erfüllten Voraussetzungen nehmen und mit `../work/SKILL.md` umsetzen. Mehrere Tasks oder eine Phase am Stück: `/cstack:orchestrate`.
