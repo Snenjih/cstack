@@ -90,6 +90,7 @@ Mit Subagents statt in einer Session: [`/cstack:orchestrate`](./skills/orchestra
 | [`reflect`](./skills/reflect/SKILL.md) | aus einer Session der Stack lernen soll |
 | [`handoff`](./skills/handoff/SKILL.md) | du pausierst oder wieder einsteigst |
 | [`in-your-own-words`](./skills/in-your-own-words/SKILL.md) | du vermutest, dass der Agent abgedriftet ist |
+| [`reframe`](./skills/reframe/SKILL.md) | dir die Fachbegriffe fehlen und du aus deiner Idee einen Experten-Prompt willst |
 | [`bro`](./skills/bro/SKILL.md) | du die letzte Antwort nicht verstanden hast |
 | [`principles`](./skills/principles/SKILL.md) | Entscheidungen eine benannte Regel brauchen |
 | [`principle-never-block-on-the-human`](./skills/principle-never-block-on-the-human/SKILL.md) | (lädt der Agent selbst) er bei Umkehrbarem nachfragen würde |
