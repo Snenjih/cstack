@@ -6,9 +6,9 @@ user-invocable: false
 
 # Encode Lessons in Structure
 
-Wiederholt sich eine Korrektur, ist der Text das Symptom. Lege die Regel dorthin, wo sie erzwungen wird: Lint-Regel, Typ, Metadaten-Flag, Laufzeitprüfung, Test, Hook oder Skript (z. B. `.cstack/check.sh`).
+If a correction repeats, the text is the symptom. Put the rule where it is enforced: lint rule, type, metadata flag, runtime check, test, hook or script (e.g. `.cstack/check.sh`).
 
-- Frag vor dem zweiten Mal, ob eine Maschine die Regel prüfen kann. Wenn ja, baue die Prüfung und schreibe keinen weiteren Satz.
-- Ist die Lösung strukturell, nutze nur die strukturelle. Der Satz daneben veraltet und widerspricht ihr irgendwann.
-- Verweise auf die maßgebliche Quelle (Typen, Config, README), statt sie in Prosa zu kopieren.
-- Braucht die Lehre Urteilskraft und lässt sich nicht kodieren, mach die Anweisung auffälliger und füge ein Beispiel für den Fehlerfall hinzu.
+- Before the second time, ask whether a machine can check the rule. If so, build the check and write no further sentence.
+- If the solution is structural, use only the structural one. The sentence next to it goes stale and eventually contradicts it.
+- Point to the authoritative source (types, config, README) instead of copying it into prose.
+- If the lesson needs judgment and cannot be encoded, make the instruction more prominent and add an example of the failure case.

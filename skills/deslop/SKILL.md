@@ -1,14 +1,14 @@
 ---
 name: deslop
-description: Entfernt KI-Slop und überflüssige Kommentare aus dem Diff, ohne Verhalten zu ändern.
+description: Removes AI slop and superfluous comments from the diff without changing behavior.
 disable-model-invocation: true
 ---
 
-Umfang: $ARGUMENTS (ohne Angabe: Diff gegen den Basisbranch inklusive Arbeitsverzeichnis)
+Scope: $ARGUMENTS (if none is given: diff against the base branch including the working directory)
 
-- **Kommentare** löschen, außer Lizenzköpfe, öffentliche API-Doku, erzwungenes Verhalten fremder Systeme und Links zu Issues, die eine Einschränkung erklären. Im Zweifel löschen.
-- Erklärt ein Kommentar eine Überraschung im eigenen Code, reicht Löschen nicht: umbenennen, extrahieren oder typisieren. Was größer ist, als offen melden.
-- Warnt ein Kommentar ("nicht ändern"), schlage einen Typ, Test oder Lint vor, der das erzwingt.
-- Defensive Checks und `try/catch` auf vertrauten Pfaden, `any` und Casts zum Umgehen von Typen, Lint-Unterdrückungen, tiefe Verschachtelung, Brüche mit dem Stil der Umgebung beheben.
+- Delete **comments**, except license headers, public API docs, behavior forced by external systems and links to issues that explain a constraint. When in doubt, delete.
+- If a comment explains a surprise in your own code, deleting is not enough: rename, extract or type it. Report anything bigger as open.
+- If a comment warns ("do not change"), propose a type, test or lint that enforces it.
+- Fix defensive checks and `try/catch` on trusted paths, `any` and casts to get around types, lint suppressions, deep nesting, breaks with the surrounding style.
 
-Führe danach die Checks aus. Berichte kurz, was entfernt wurde und was offen ist.
+Then run the checks. Report briefly what was removed and what is open.

@@ -1,69 +1,69 @@
 # Spec: <Name>
 
-Weggelassen wird nur, was wirklich nicht zutrifft. Eigene Abschnitte für das Fachliche (Kataloge, Modi, Stufen, Algorithmen) sind erwünscht.
+Only what really does not apply is left out. Separate sections for the domain matter (catalogs, modes, levels, algorithms) are welcome.
 
-## Steckbrief
-Tabelle: Status (Entwurf / freigegeben / erfüllt, nur hier), Herkunft, Abhängigkeiten, Berechtigungen, Standardzustand
+## Fact sheet
+Table: status (draft / approved / fulfilled, only here), origin, dependencies, permissions, default state
 
-## Entscheidungen des Nutzers (verbindlich)
-## Regeln für den ausführenden Agent
-Was er in diesem Vorhaben nicht darf, Reihenfolge-Zwänge, Umgang mit echten Daten, bestehenden Tests, Gate-Befehle
+## Decisions of the user (binding)
+## Rules for the executing agent
+What it must not do in this undertaking, ordering constraints, handling of real data, existing tests, gate commands
 
-## Ziel
-Problem und Ergebnis. **Grundsätze**, die überall gelten. **Nicht-Ziele** mit Verweis, wo sie hingehören.
+## Goal
+Problem and result. **Principles** that apply everywhere. **Non-goals** with a reference to where they belong.
 
-## Ist-Stand (nichts doppelt bauen)
-Tabelle: Pfad, was dort liegt, was damit geschieht. Bei Problemen: Messungen, Grundursachen, Befunde nach Wirkung.
+## Current state (build nothing twice)
+Table: path, what lives there, what happens to it. For problems: measurements, root causes, findings by impact.
 
-## Architektur
-Module, Besitzer des States, Grenzen, Datenfluss, Invarianten, verworfene Varianten
+## Architecture
+Modules, owners of the state, boundaries, data flow, invariants, rejected variants
 
-## Sicherheitsregeln
-## Datenmodell
-Typen, Zustände oder Schemas aus einem Prototyp dürfen als gekürztes Snippet hinein, mit Herkunft.
+## Security rules
+## Data model
+Types, states or schemas from a prototype may go in as a shortened snippet, with origin.
 
-## Verhalten
-Je Bereich nummeriert und beobachtbar: Auslöser, Ablauf, Ergebnis, genaue Texte, Standardwerte, Zeiten, Schwellen. ASCII-Skizze für jede neue Oberfläche.
+## Behavior
+Numbered and observable per area: trigger, flow, result, exact texts, default values, timings, thresholds. ASCII sketch for every new surface.
 
-## Einstellungen
-| Ort | Schlüssel | Typ | Standard |
+## Settings
+| Location | Key | Type | Default |
 
-## Einstiege
-## Berechtigungen, Datenschutz, Leistung
-Mit Zahlen als Leistungsziele
+## Entry points
+## Permissions, privacy, performance
+With numbers as performance targets
 
-## Randfälle (Verhalten festgelegt)
-| Fall | Verhalten |
+## Edge cases (behavior defined)
+| Case | Behavior |
 
-## Integration in den Code (verbindlich)
-Echte, geprüfte Namen und Pfade; Neues als "neu" markiert; Build-Ziele, Registrierungen, Schemas, Migrationen, externe Programme, Texte und Sprachen
+## Integration into the code (binding)
+Real, verified names and paths; new things marked as "new"; build targets, registrations, schemas, migrations, external programs, texts and languages
 
-## Algorithmen im Detail
-## Prüfstellen
-An welchen Schnittstellen das Verhalten getestet wird: vorhandene vor neuen, so weit außen und so wenige wie möglich. Dazu vorhandene Tests als Muster.
+## Algorithms in detail
+## Check points
+At which interfaces the behavior is tested: existing before new ones, as far out and as few as possible. Plus existing tests as a pattern.
 
-## Arbeitspakete
-Reihenfolge = Abhängigkeit. Jedes ein durchgehend prüfbares Stück für höchstens eine Session.
+## Work packages
+Order = dependency. Each one an end-to-end verifiable piece for at most one session.
 
-- [ ] **XY-1 Titel.** Was genau, welche Dateien. Erfüllt: Verhalten 1, 2. **Fertig, wenn** <Befehl oder Bedienschritte und erwartetes Ergebnis, einzeln aufgezählt>.
+- [ ] **XY-1 Title.** What exactly, which files. Fulfills: behavior 1, 2. **Done when** <command or operating steps and expected result, listed individually>.
 
-Kein Paket ohne "Fertig, wenn".
+No package without "Done when".
 
-## Abdeckung
-| Auftrag, Verhalten, Randfall | Pakete |
-Jede Zeile hat mindestens ein Paket.
+## Coverage
+| Job, behavior, edge case | Packages |
+Every row has at least one package.
 
-## Feature-Parität (bei Umbauten)
-Was sich nicht ändern darf; der Review prüft jede Zeile.
+## Feature parity (for restructurings)
+What must not change; the review checks every row.
 
-## Ausführung
-- Stand steht in Häkchen, Protokoll und `git log`, so ist ein Lauf wiederaufnehmbar.
-- Je Paket: umsetzen, "Fertig, wenn" ausführen, Checks grün, Häkchen, Protokollzeile, Commit `<spec>: <ID> <Titel>`. Kein Push.
-- Lücke: konservativste Variante bauen, "Annahme: …" protokollieren.
-- Anhalten bei Datenverlust-, Sicherheits- oder Berechtigungsfragen, bei Unumkehrbarem oder nach außen Gerichtetem und wenn die Spec dem Code grundlegend widerspricht.
-- Am Ende prüft ein frischer Agent gegen die Spec (PASS/FAIL). Nach zwei FAIL in Folge anhalten.
-- Letzte Zeile: `SPEC-DONE <name>` oder `SPEC-BLOCKED <Grund>`.
+## Execution
+- The state lives in checkmarks, log and `git log`, so a run can be resumed.
+- Per package: implement, run "Done when", checks green, checkmark, log line, commit `<spec>: <ID> <Title>`. No push.
+- Gap: build the most conservative variant, log "Assumption: …".
+- Stop for questions of data loss, security or permissions, for anything irreversible or outward-facing and if the spec fundamentally contradicts the code.
+- At the end a fresh agent checks against the spec (PASS/FAIL). Stop after two FAILs in a row.
+- Last line: `SPEC-DONE <name>` or `SPEC-BLOCKED <reason>`.
 
-## Neue Ideen (später)
-## Protokoll
-| Datum | Paket | Entscheidung oder Annahme | Grund | Beleg | Ergebnis |
+## New ideas (later)
+## Log
+| Date | Package | Decision or assumption | Reason | Evidence | Result |

@@ -5,7 +5,7 @@
     {
       "name": "cstack",
       "source": "./",
-      "description": "Mein persönlicher Dev-Stack für Claude Code."
+      "description": "My personal dev stack for Claude Code."
     }
   ]
 }

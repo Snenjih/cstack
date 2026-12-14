@@ -1,8 +1,8 @@
-# Schreiben für Agents
+# Writing for agents
 
-- Jeder Satz muss das Verhalten gegenüber dem Standard ändern. Sonst ganz streichen.
-- Jeder Fakt steht an einer Stelle. Was Code, Konfiguration oder `--help` sagen, nicht wiederholen.
-- Jeder Schritt endet mit einer prüfbaren Bedingung ("jede Feature-Datei verglichen" statt "Doku prüfen").
-- Das Zielverhalten beschreiben. Verbote nur als harte Leitplanke, mit der Alternative daneben.
-- Was nur ein Zweig braucht, in eine eigene Datei mit Verweis, der sagt, wann man sie liest.
-- Ein Skill ist nur dann vom Modell aufrufbar, wenn der Agent ihn selbst finden muss. Seine `description` kostet in jeder Session Kontext. Sonst `disable-model-invocation: true`.
+- Every sentence must change the behavior compared to the default. Otherwise delete it entirely.
+- Every fact lives in one place. Do not repeat what code, configuration or `--help` say.
+- Every step ends with a verifiable condition ("every feature file compared" instead of "check docs").
+- Describe the target behavior. Prohibitions only as hard guardrails, with the alternative next to them.
+- What only one branch needs goes into its own file with a reference that says when to read it.
+- A skill is only invocable by the model if the agent has to find it itself. Its `description` costs context in every session. Otherwise `disable-model-invocation: true`.

@@ -1,32 +1,32 @@
-# Gliederung eines Konzepts
+# Outline of a concept
 
-Nummerierte Abschnitte mit `§`-Verweisen. Weggelassen wird nur, was wirklich nicht zutrifft.
+Numbered sections with `§` references. Only what really does not apply is left out.
 
-**Kopf**
-- `# <Name>: Konzept`
-- `> **Status:**` Stand der Entscheidungen und Tasks, Evidenzbasis, Reviewstand, welche Abschnitte Evidenz, verbindlich oder offen sind. Keine Änderungshistorie.
-- Inhaltsverzeichnis
+**Header**
+- `# <Name>: Concept`
+- `> **Status:**` state of decisions and tasks, evidence base, review status, which sections are evidence, binding or open. No change history.
+- Table of contents
 
-**§0 Leseanleitung für Agents ohne Vorwissen:** Worum es geht (3 Sätze), Lesereihenfolge, Teilberichte je Bereich, Arbeitsregeln und Stopp-Bedingungen, Gate-Befehle, Verhältnis zu laufender Arbeit, ID-Legende und Evidenzmarker (geprüft / Vermutung)
+**§0 Reading guide for agents without prior knowledge:** what it is about (3 sentences), reading order, partial reports per area, working rules and stop conditions, gate commands, relation to ongoing work, ID legend and evidence markers (verified / assumption)
 
-**§1 Auftrag und Vision:** Soll-Zustand in den Worten des Nutzers, beobachtetes Problem, vollständige Zielliste, Nicht-Ziele
+**§1 Mission and vision:** target state in the user's words, observed problem, complete list of goals, non-goals
 
-**§2 Entscheidungen (verbindlich):** Tabellen mit IDs: vom Nutzer entschieden (mit Datum), angenommene Empfehlungen, abgeleitete Folgen
+**§2 Decisions (binding):** tables with IDs: decided by the user (with date), accepted recommendations, derived consequences
 
-**§3 Ist-Befund (am Code geprüft, mit Commit-Stand):** Zahlen auf einen Blick, Befunde je Bereich mit Belegen, **Korrekturen an Annahmen** des Nutzers oder der Doku (Annahme, Befund, Folge)
+**§3 Current findings (verified in the code, with commit state):** numbers at a glance, findings per area with evidence, **corrections to assumptions** of the user or the documentation (assumption, finding, consequence)
 
-**§4 Zielarchitektur:** Leitprinzipien, Module und Besitzer, Importregeln und wie sie erzwungen werden, Ordnerstruktur und Abbildung heute → Ziel, was bewusst nicht abstrahiert wird, Rezepte "so erweitert man es"
+**§4 Target architecture:** guiding principles, modules and owners, import rules and how they are enforced, folder structure and mapping today → target, what is deliberately not abstracted, recipes "how to extend it"
 
-**§5 Bereiche (Soll):** je Bereich Verantwortung, Typen und Datenmodell, Schnittstellen, Abläufe mit Diagramm, Verhalten, Randfälle, Fehlerfälle
+**§5 Areas (target):** per area responsibility, types and data model, interfaces, flows with diagram, behavior, edge cases, error cases
 
-**§6 Löschen und Zusammenlegen:** belegte Kandidaten
+**§6 Delete and merge:** evidenced candidates
 
-**§7 Sofort-Fixes**, unabhängig vom Umbau
+**§7 Immediate fixes**, independent of the restructuring
 
-**§8 Fahrplan:** Phasen mit Ziel, Inhalt, Voraussetzung, Abnahme; jede endet lauffähig
+**§8 Roadmap:** phases with goal, content, precondition, acceptance; each ends in a runnable state
 
-**§9 Test- und Absicherungsstrategie**, inklusive Leitplanken gegen Rückfall
+**§9 Test and safeguard strategy**, including guardrails against relapse
 
-**§10 Offene Punkte:** getrennt in **Fragen** (jetzt scharf formulierbar, je mit Empfehlung und Weg zur Antwort: Gespräch, Recherche, Prototyp oder Handarbeit) und **noch unklar** (absehbar, aber noch nicht als Frage fassbar; nicht vorab zerlegen)
+**§10 Open points:** separated into **questions** (can be phrased sharply now, each with a recommendation and a way to the answer: conversation, research, prototype or manual work) and **still unclear** (foreseeable, but not yet expressible as a question; do not break down in advance)
 
-**Danach:** Risiken und Gegenmaßnahmen, verworfene Varianten mit Grund, Glossar, Verweise und Doku-Pflege, Anhänge (Tabellen, Schemas)
+**Afterwards:** risks and countermeasures, rejected variants with reason, glossary, references and doc maintenance, appendices (tables, schemas)

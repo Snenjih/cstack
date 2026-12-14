@@ -1,28 +1,28 @@
-# Neues Projekt
+# New project
 
-Erst verstehen, dann anlegen. Schreib keinen Code und keine Struktur, bevor Schritt 3 bestätigt ist.
+Understand first, then create. Write no code and no structure before step 3 is confirmed.
 
 ## 1. Interview
-Folge `../grilling/SKILL.md`, mit echtem Interesse am Vorhaben. Frag in dieser Reihenfolge, jede Runde mit Empfehlung:
-1. Welches Problem, für wen, wie löst man es heute? Woran erkennt man Erfolg?
-2. Was gehört in die erste benutzbare Version, was ausdrücklich nicht?
-3. Wegwerfprojekt, eigenes Werkzeug oder Produkt für andere? Davon hängt ab, wie viel Struktur lohnt.
-4. Plattformen, Offline, Daten (was, wo, wie sensibel), externe Dienste, Kosten
-5. Vorgaben zu Sprache und Framework; Betrieb, Updates, Verteilung
+Follow `../grilling/SKILL.md`, with genuine interest in the undertaking. Ask in this order, each round with a recommendation:
+1. Which problem, for whom, how is it solved today? How do you recognize success?
+2. What belongs in the first usable version, what explicitly does not?
+3. Throwaway project, own tool or product for others? How much structure is worth it depends on this.
+4. Platforms, offline, data (what, where, how sensitive), external services, cost
+5. Requirements on language and framework; operation, updates, distribution
 
-## 2. Technik entscheiden
-Je Entscheidung (Stack, Architektur, Datenhaltung, Modulschnitt, Teststrategie) zwei Optionen, Empfehlung, was sie später schwer änderbar macht. Offene Fragen mit Wegwerf-Prototyp klären statt mit Meinung. Prüfe aktuelle Versionen in der Doku statt aus dem Gedächtnis.
+## 2. Decide the technology
+Per decision (stack, architecture, data storage, module split, test strategy) two options, a recommendation, what makes it hard to change later. Settle open questions with a throwaway prototype instead of opinion. Check current versions in the docs instead of from memory.
 
-## 3. Festhalten und bestätigen
-Zeig Ziel, Nicht-Ziele, Architektur mit Diagramm, Ordnerstruktur und Entscheidungen. Warte auf ein OK.
+## 3. Record and confirm
+Show goal, non-goals, architecture with diagram, folder structure and decisions. Wait for an OK.
 
-## 4. Fundament anlegen
-- `git`, `.gitignore`, `mise.toml` mit festen Versionen
-- Gerüst mit dem offiziellen Werkzeug des Frameworks; ein durchgehender Minimalpfad, der läuft (Oberfläche bis Datenhaltung)
-- Docs nach `docs.md`, `.cstack/project.md` wie in `SKILL.md` Schritt 3
-- `../guard/SKILL.md` sofort: ohne Altlasten gelten alle Regeln streng, inklusive Modulgrenzen
-- Erster Test und `../verify-setup/SKILL.md`
-- Auf Wunsch `devcontainer.json`, CI
+## 4. Lay the foundation
+- `git`, `.gitignore`, `mise.toml` with fixed versions
+- Scaffold with the framework's official tool; one end-to-end minimal path that runs (UI through data storage)
+- Docs according to `docs.md`, `.cstack/project.md` as in `SKILL.md` step 3
+- `../guard/SKILL.md` right away: without legacy code all rules apply strictly, including module boundaries
+- First test and `../verify-setup/SKILL.md`
+- On request `devcontainer.json`, CI
 
-## 5. Übergabe
-Nenne den ersten Meilenstein und den Weg dorthin: `/cstack:to-concept` oder `/cstack:to-spec`.
+## 5. Handover
+Name the first milestone and the way there: `/cstack:to-concept` or `/cstack:to-spec`.

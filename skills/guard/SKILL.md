@@ -1,26 +1,26 @@
 ---
 name: guard
-description: Richtet für das aktuelle Projekt strenge Lints und das Prüfskript ein, das der cstack Stop-Hook erzwingt.
+description: Sets up strict lints for the current project and the check script that the cstack stop hook enforces.
 disable-model-invocation: true
 ---
 
 # Guard
 
-1. **Bestand aufnehmen.** Sprachen, Paketmanager, vorhandene Lint-, Format-, Typ- und Testbefehle, CI. Vorhandene Werkzeuge behalten.
-2. **Lies `languages.md`** und führe die vorgeschlagenen Regeln einmal aus, um die Zahl bestehender Verstöße zu messen.
-3. **Plan zeigen und auf OK warten:** Regeln, neue Abhängigkeiten, Verstöße im Bestand, Inhalt von `check.sh`, Laufzeit.
-4. **Bestand nicht blockieren.** Gibt es viele Altverstöße, darf der Check nur bei neuen scheitern (Baseline des Werkzeugs oder nur geänderte Dateien). Keine massenhaften Unterdrückungen. Kann das Werkzeug beides nicht, schalte die scheiternden Regeln sichtbar in der Konfiguration ab und committe diesen grünen Stand. Danach je Regel ein Schritt: einschalten und Funde beheben, oder mit Begründung neben der Konfiguration aus lassen. Gehört in den Plan aus Schritt 3.
-5. **Kommentar-Sperre** (Standard, abwählbar): kopiere `comments.py` nach `.cstack/`, erzeuge mit `python3 .cstack/comments.py --baseline` den Ausgangsstand und rufe in `check.sh` auf:
+1. **Take stock.** Languages, package manager, existing lint, format, type and test commands, CI. Keep existing tools.
+2. **Read `languages.md`** and run the proposed rules once to measure the number of existing violations.
+3. **Show the plan and wait for an OK:** rules, new dependencies, existing violations, contents of `check.sh`, runtime.
+4. **Do not block on existing code.** If there are many old violations, the check may only fail on new ones (the tool's baseline or changed files only). No mass suppressions. If the tool can do neither, switch off the failing rules visibly in the configuration and commit this green state. Then one step per rule: switch it on and fix the findings, or leave it off with a reason next to the configuration. Belongs in the plan from step 3.
+5. **Comment lock** (default, can be deselected): copy `comments.py` to `.cstack/`, create the baseline with `python3 .cstack/comments.py --baseline` and call in `check.sh`:
 
        echo "<sha256>  .cstack/comments.py" | sha256sum -c --quiet
        python3 .cstack/comments.py
 
-   Die erste Zeile mit dem echten Hash sorgt dafür, dass eine Änderung am Skript auffällt. Er zählt ganze Kommentarzeilen; Doc-Kommentare, Lizenzköpfe und `// SAFETY:` sind erlaubt, Kommentare hinter Code sieht er nicht.
+   The first line with the real hash makes sure a change to the script gets noticed. It counts whole comment lines; doc comments, license headers and `// SAFETY:` are allowed, it does not see comments after code.
 
-6. **Schreibe `.cstack/check.sh`:** beginnt mit `set -euo pipefail`, läuft aus dem Projektroot, ändert keine Dateien, installiert nichts, braucht kein Netz und möglichst unter zwei Minuten. Langsame Tests gehören in die CI.
-7. **Beweise, dass er greift:** baue vorübergehend einen Verstoß ein, der Check muss scheitern, dann zurücknehmen, er muss bestehen.
-8. **Freigabe.** Zeig das fertige Skript. Nur nach ausdrücklichem OK des Nutzers:
+6. **Write `.cstack/check.sh`:** starts with `set -euo pipefail`, runs from the project root, changes no files, installs nothing, needs no network and ideally takes under two minutes. Slow tests belong in CI.
+7. **Prove that it bites:** temporarily build in a violation, the check must fail, then revert, it must pass.
+8. **Approval.** Show the finished script. Only after an explicit OK from the user:
 
        mkdir -p ~/.claude/cstack && sha256sum "$PWD/.cstack/check.sh" >> ~/.claude/cstack/trusted
 
-   Dasselbe gilt nach jeder späteren Änderung am Skript. Gib nie selbst etwas frei, nur um den Hook zu beruhigen.
+   The same applies after every later change to the script. Never approve anything yourself just to calm the hook.

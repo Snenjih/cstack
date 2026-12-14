@@ -1,16 +1,16 @@
 ---
 name: blast-radius
-description: Findet, was eine Änderung außerhalb des Diffs kaputt machen kann, und beweist die Annahme, auf der ihre Sicherheit beruht.
+description: Finds what a change can break outside the diff, and proves the assumption its safety rests on.
 disable-model-invocation: true
 ---
 
-Änderung: $ARGUMENTS (ohne Angabe: der aktuelle Diff)
+Change: $ARGUMENTS (if none is given: the current diff)
 
-Aufrufer zu greppen reicht nicht. Gesucht ist, was grep nicht zeigt.
+Grepping for callers is not enough. What is sought is what grep does not show.
 
-1. Lies den Diff, auch das Verhalten, das er nicht ausspricht.
-2. Finde die eine oder zwei Tatsachen, wegen derer die Änderung sicher ist.
-3. Schau dort, wo die Symbolsuche endet: Quellcode und Version der Libraries, Zeitpunkt der Ausführung, API-JSON, DB-Spalten, Dateiformate, andere Sprachen (bei Tauri: `invoke` zwischen TypeScript und Rust), Feature-Flags.
-4. Beweise die Tatsachen durch Ausführen eines Skripts oder Tests gegen den echten Code. Gelingt das nicht, schreib "unbewiesen".
+1. Read the diff, including the behavior it does not spell out.
+2. Find the one or two facts that make the change safe.
+3. Look where symbol search ends: source and version of the libraries, time of execution, API JSON, DB columns, file formats, other languages (with Tauri: `invoke` between TypeScript and Rust), feature flags.
+4. Prove the facts by running a script or test against the real code. If that does not work, write "unproven".
 
-Berichte: was sich ändert, die Tatsache mit Beweis, Risiken (`datei:zeile`, Wahrscheinlichkeit, Schaden), geprüft und unbedenklich, günstigster Test vor dem Merge. Erfinde keine Aufrufer oder APIs.
+Report: what changes, the fact with proof, risks (`file:line`, likelihood, damage), checked and harmless, the cheapest test before the merge. Do not invent callers or APIs.

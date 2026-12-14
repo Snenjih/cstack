@@ -1,49 +1,49 @@
 ---
 name: audit
-description: Tiefe Analyse des ganzen Projekts (nicht nur des Diffs) auf Architektur, Duplikate, Modularität, Slop, Ausreden, Fehlerbehandlung, Tests und Leitplanken.
+description: Deep analysis of the whole project (not only the diff) for architecture, duplicates, modularity, slop, excuses, error handling, tests and guardrails.
 disable-model-invocation: true
-argument-hint: "[Ordner oder Schwerpunkt]"
+argument-hint: "[folder or focus]"
 ---
 
 # Audit
 
-Umfang: $ARGUMENTS (ohne Angabe: alles außer Abhängigkeiten, Build-Ausgaben und generiertem Code)
+Scope: $ARGUMENTS (if none is given: everything except dependencies, build output and generated code)
 
-Erst nur analysieren. Ändere keinen Code.
+Only analyze first. Change no code.
 
-## 1. Landkarte
+## 1. Map
 
-Lies `.cstack/project.md` und `CLAUDE.md`. Erhebe: Module und ihre Abhängigkeiten, Zeilen je Datei, Dateien pro Ordner, die 20 größten Dateien, die am häufigsten geänderten (`git log --since=6.months --name-only`), Dateien, die oft gemeinsam geändert werden. Nutze Werkzeuge ohne Eingriff ins Projekt, etwa `jscpd`, `knip`, `madge`, `dependency-cruiser`, `cargo machete`, `cargo tree -d`, `vulture`. Vor einem Download fragen. Nicht Gemessenes nennen.
+Read `.cstack/project.md` and `CLAUDE.md`. Collect: modules and their dependencies, lines per file, files per folder, the 20 largest files, the most frequently changed ones (`git log --since=6.months --name-only`), files that are often changed together. Use tools that do not touch the project, such as `jscpd`, `knip`, `madge`, `dependency-cruiser`, `cargo machete`, `cargo tree -d`, `vulture`. Ask before a download. Name what was not measured.
 
-Gibt es ein früheres `docs/audit/*.md`, lies dessen Zahlen und Fundliste für den Vergleich in Schritt 4, dazu die verworfenen Verdächte und vom Nutzer abgelehnten Umbauten. Sie werden nur neu gemeldet, wenn sich der Beleg geändert hat, mit Hinweis darauf.
+If an earlier `docs/audit/*.md` exists, read its numbers and finding list for the comparison in step 4, plus the rejected suspicions and the restructurings the user turned down. They are only reported again if the evidence has changed, with a note saying so.
 
-Ohne vorgegebenen Schwerpunkt gehen die häufig geänderten Bereiche vor: dort zahlt sich ein Umbau aus.
+Without a given focus, frequently changed areas come first: that is where a restructuring pays off.
 
-Zähle außerdem die Kommentare, ohne etwas ins Projekt zu schreiben: `python3 <Ordner dieses Skills>/../guard/comments.py` listet ohne Ausgangsstand jede Datei mit ihrer Anzahl.
+Also count the comments, without writing anything into the project: without a baseline, `python3 <folder of this skill>/../guard/comments.py` lists every file with its count.
 
-## 2. Parallel untersuchen
+## 2. Investigate in parallel
 
-Je Blickwinkel aus `checklist.md` ein `Explore`-Agent. Gib jedem: die Landkarte, den Umfang, seinen Abschnitt der Checkliste **wörtlich**, die "Regeln für alle" und das Fundformat. Bei großen Projekten zusätzlich nach Modulen teilen.
+One `Explore` agent per perspective from `checklist.md`. Give each one: the map, the scope, its section of the checklist **verbatim**, the "Rules for everyone" and the finding format. For large projects, split by module as well.
 
-## 3. Prüfen
+## 3. Check
 
-Lass jeden Fund durch das Gate in `gate.md`. Was dort scheitert, fliegt raus oder wird herabgestuft. Fasse Funde mit gleicher Ursache zusammen: zehn Symptome eines fehlenden Moduls sind ein Fund.
+Run every finding through the gate in `gate.md`. What fails there is dropped or downgraded. Merge findings with the same cause: ten symptoms of one missing module are one finding.
 
-Starte danach je Fund mit Schwere hoch (höchstens 15) einen `verifier`-Agenten ohne deinen Kontext. Gib ihm nur den Fund samt Belegen und den Auftrag, ihn zu **widerlegen**: Beleg nachlesen, Aufrufpfad nachverfolgen, nach einer Erklärung suchen, die den Fund entkräftet. Trage das Ergebnis als Status ein (bestätigt, herabgestuft, widerlegt). Widerlegte Funde kommen in die Liste der verworfenen Verdächte.
+Then, for each finding with severity high (at most 15), start a `verifier` agent without your context. Give it only the finding with its evidence and the task to **refute** it: re-read the evidence, trace the call path, look for an explanation that invalidates the finding. Record the outcome as status (confirmed, downgraded, refuted). Refuted findings go into the list of rejected suspicions.
 
-## 4. Berichten
+## 4. Report
 
-`docs/audit/<datum>.md`:
-1. Gesamtbild in fünf Sätzen und die drei wichtigsten Ursachen
-2. Zahlen
-3. Seit dem letzten Audit: neue, behobene und noch offene Funde, Zahlen im Vergleich (Zeilen der größten Dateien, Kommentare, Zyklen, Duplikate). Gab es keins: "erstes Audit", Abschnitt entfällt
-4. Hauptfunde (höchstens 15), sortiert nach Schaden mal Änderungshäufigkeit, mit Status
-5. Zielbild für die betroffenen Teile, mit Diagramm heute → Ziel
-6. Reihenfolge: was zuerst, weil anderes darauf aufbaut; schnelle Gewinne getrennt
-7. Leitplanken, die einen Rückfall verhindern
-8. Weitere Funde als Liste und verworfene Verdächte
-9. Abdeckung: Tabelle Checklisten-Abschnitt A–H × Modul, je Zelle Fund, sauber oder nicht geprüft. Die Agenten melden dafür am Ende ihre Abdeckung
+`docs/audit/<date>.md`:
+1. Overall picture in five sentences and the three most important causes
+2. Numbers
+3. Since the last audit: new, fixed and still open findings, numbers in comparison (lines of the largest files, comments, cycles, duplicates). If there was none: "first audit", the section is omitted
+4. Main findings (at most 15), sorted by damage times change frequency, with status
+5. Target picture for the affected parts, with a diagram today → target
+6. Order: what first because other things build on it; quick wins separately
+7. Guardrails that prevent a relapse
+8. Further findings as a list, and rejected suspicions
+9. Coverage: table of checklist section A–H × module, each cell finding, clean or not checked. The agents report their coverage at the end for this
 
-## 5. Weiter
+## 5. Next
 
-Zeig die Kurzfassung und frag, was angegangen wird. Lehnt der Nutzer einen Umbau mit dauerhaftem Grund ab, trag Fund und Grund im Bericht ein. Ausarbeiten mit `../grilling/SKILL.md`, festhalten mit `../to-concept/SKILL.md` oder `../to-spec/SKILL.md`, beheben mit `../work/SKILL.md`, einen Fund nach dem anderen, Verhalten vorher festgehalten.
+Show the short version and ask what gets tackled. If the user turns down a restructuring for a lasting reason, record finding and reason in the report. Work it out with `../grilling/SKILL.md`, record it with `../to-concept/SKILL.md` or `../to-spec/SKILL.md`, fix it with `../work/SKILL.md`, one finding after another, with behavior pinned down beforehand.

@@ -1,29 +1,29 @@
-# Docs-Struktur
+# Docs structure
 
-So wenig wie möglich: Ordner und Dateien entstehen erst, wenn es Inhalt gibt. Vorhandene Orte bleiben.
+As little as possible: folders and files are only created once there is content. Existing locations stay.
 
-| Ort | Inhalt | Wann |
+| Location | Content | When |
 |---|---|---|
-| `README.md` | Was, wie starten | immer |
-| `CLAUDE.md` | kurz: Regeln und Verweise | immer |
-| `<modul>/CLAUDE.md` | Fakten, die man beim Ändern dieses Moduls wissen muss (unter 150 Zeilen) | große Module |
-| `docs/vision.md` | Problem, Nutzer, Ziele, Nicht-Ziele | eigenes Werkzeug oder Produkt |
-| `docs/architecture.md` | Module, Grenzen, Datenfluss, was die Grenzen erzwingt | mehr als ein Modul |
-| `docs/decisions/NNNN-titel.md` | eine Entscheidung: Kontext, Wahl, Alternativen, Folgen | schwer umkehrbar |
-| `docs/ideas.md` | Rohideen, je ein paar Zeilen | bei Bedarf |
-| `docs/concepts/`, `docs/specs/`, `docs/tasks/` | Vorhaben | große Arbeit |
-| `docs/audit/` | Audit-Berichte | nach Audits |
-| `docs/glossary.md` | Fachbegriffe, ein Name je Ding | wenn Begriffe verwechselt werden |
-| `docs/archive/` | Umgesetztes und Verworfenes, nie Quelle der Wahrheit | bei Bedarf |
+| `README.md` | What, how to start | always |
+| `CLAUDE.md` | short: rules and references | always |
+| `<module>/CLAUDE.md` | facts you need to know when changing this module (under 150 lines) | large modules |
+| `docs/vision.md` | problem, users, goals, non-goals | own tool or product |
+| `docs/architecture.md` | modules, boundaries, data flow, what enforces the boundaries | more than one module |
+| `docs/decisions/NNNN-title.md` | one decision: context, choice, alternatives, consequences | hard to reverse |
+| `docs/ideas.md` | raw ideas, a few lines each | as needed |
+| `docs/concepts/`, `docs/specs/`, `docs/tasks/` | undertakings | large work |
+| `docs/audit/` | audit reports | after audits |
+| `docs/glossary.md` | technical terms, one name per thing | when terms get confused |
+| `docs/archive/` | implemented and discarded material, never a source of truth | as needed |
 
-## Regeln
-- Jeder Fakt steht an genau einer Stelle, sonst wird verlinkt.
-- Was der Code selbst sagt, wird nicht beschrieben.
-- Docs beschreiben den Ist-Zustand. Verlauf steht in git.
-- Status von Vorhaben nur an einer Stelle.
+## Rules
+- Every fact lives in exactly one place, otherwise link to it.
+- What the code says itself is not described.
+- Docs describe the current state. History lives in git.
+- Status of undertakings only in one place.
 
-## Pflege
-1. Umgesetzte Konzepte und Specs: tragende Fakten nach `architecture.md`, Entscheidungen oder Modul-`CLAUDE.md`, Original ins Archiv.
-2. Aussagen gegen den Code prüfen, Veraltetes ersetzen oder löschen.
-3. Tote Links, doppelte Fakten, widersprüchliche Status beheben.
-4. Zeig die Änderungen vor dem Verschieben oder Löschen.
+## Maintenance
+1. Implemented concepts and specs: load-bearing facts to `architecture.md`, decisions or module `CLAUDE.md`, original into the archive.
+2. Check statements against the code, replace or delete outdated ones.
+3. Fix dead links, duplicate facts, contradicting statuses.
+4. Show the changes before moving or deleting.

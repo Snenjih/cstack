@@ -1,77 +1,77 @@
-# Audit-Checkliste
+# Audit checklist
 
-## Regeln für alle
-- Jeder Fund braucht `datei:zeile` und eine Begründung, was dadurch schiefgeht.
-- Ein Suchtreffer ist ein Verdacht. Erst nach Lesen des Umfelds ist es ein Fund.
-- Keine Stilfragen. Keine Funde ist ein gültiges Ergebnis.
-- Es gelten `../principles/SKILL.md`.
+## Rules for everyone
+- Every finding needs `file:line` and a reason what goes wrong because of it.
+- A search hit is a suspicion. Only after reading the surroundings is it a finding.
+- No style questions. No findings is a valid result.
+- `../principles/SKILL.md` applies.
 
-**Fundformat:** Titel | Schwere (hoch/mittel/niedrig) | Belege | Schaden | Ursache | Umbau | Aufwand (S/M/L) | Risiko | Leitplanke (Lint, Typ, Test) | Status (bestätigt, herabgestuft, widerlegt; setzt der Prüfer)
+**Finding format:** Title | Severity (high/medium/low) | Evidence | Damage | Cause | Restructuring | Effort (S/M/L) | Risk | Guardrail (lint, type, test) | Status (confirmed, downgraded, refuted; set by the checker)
 
-Melde am Ende außerdem, welche Abschnitte du in welchen Modulen geprüft hast und wo nichts gefunden wurde.
+At the end, also report which sections you checked in which modules and where nothing was found.
 
-## A. Architektur und Grenzen
-- Schichten: UI mit Fachlogik oder Datenzugriff, Fachlogik mit Framework-Typen, Aufrufe an der Schicht vorbei
-- Zyklen zwischen Modulen; Kern importiert Rand (Plugin, UI, Adapter)
-- Gott-Dateien und -Objekte: über 600 Zeilen verdächtig, über 1000 begründungspflichtig; Klassen mit vielen unabhängigen Aufgaben
-- State: mehrere Schreiber, doppelt gehalten und synchronisiert, globale veränderliche Werte
-- Parallele Taxonomien: mehrere Enums oder Typen für dasselbe Konzept
-- Flache Ordner mit vielen unzusammenhängenden Dateien; Namen wie `utils`, `helpers`, `common` als Sammelbecken
-- Tauri: `invoke` verstreut statt hinter einem typisierten Client, Rust- und TS-Typen von Hand doppelt
-- Doku oder `CLAUDE.md` behauptet eine Architektur, die der Code nicht hat
+## A. Architecture and boundaries
+- Layers: UI with business logic or data access, business logic with framework types, calls that bypass a layer
+- Cycles between modules; core imports the edge (plugin, UI, adapter)
+- God files and objects: over 600 lines suspicious, over 1000 needs justification; classes with many independent jobs
+- State: several writers, held twice and synchronized, global mutable values
+- Parallel taxonomies: several enums or types for the same concept
+- Flat folders with many unrelated files; names like `utils`, `helpers`, `common` as catch-alls
+- Tauri: `invoke` scattered instead of behind a typed client, Rust and TS types duplicated by hand
+- Docs or `CLAUDE.md` claim an architecture the code does not have
 
-## B. Duplikate
-- Kopierte Blöcke und umformulierte Doppelungen mit gleicher Absicht (nach Verhalten suchen: Formatieren, Parsen, Validieren, Pfade, Retry, Fehlerabbildung, HTTP, Datum)
-- Mehrere Wege für dieselbe Aufgabe (zwei API-Clients, zwei State-Muster, zwei Dialoge)
-- Gleiche Verzweigung über denselben Typ an mehreren Stellen
-- Konstanten, Standardwerte, Schemas, Schlüssel mehrfach definiert
-- Kopien, die auseinandergelaufen sind: das ist meist ein Bug, Schwere hoch
-- Gegenprobe: Würde eine Änderung wirklich alle Stellen treffen müssen? Wenn nein, kein Duplikat.
+## B. Duplicates
+- Copied blocks and reworded duplications with the same intent (search by behavior: formatting, parsing, validating, paths, retry, error mapping, HTTP, date)
+- Several ways for the same job (two API clients, two state patterns, two dialogs)
+- The same branching over the same type in several places
+- Constants, default values, schemas, keys defined more than once
+- Copies that have diverged: that is usually a bug, severity high
+- Cross-check: would a change really have to hit all places? If not, it is not a duplicate.
 
-## C. Modularität und Abstraktion
-- Fehlend: neue Variante verlangt Änderungen an vielen Dateien (an `git log` belegen); Registry, Interface oder Datentabelle würde es auf eine Stelle bringen
-- Fehlend: Logik nur über die UI oder mit echtem Netz testbar
-- Zu viel: Interface mit einer Implementierung, Wrapper mit einem Aufrufer, durchreichende Schichten, Konfiguration, die niemand setzt
-- Breite Schnittstellen: Aufrufer müssen Reihenfolgen oder Interna kennen; viele boolesche Parameter
-- Interna werden von außen importiert, keine öffentliche Oberfläche je Modul
-- Löschtest: Verschwindet mit dem Modul auch die Komplexität, war es Durchreiche. Taucht sie bei den Aufrufern wieder auf, trägt es etwas
-- Eine austauschbare Schnittstelle lohnt erst, wenn zwei Umsetzungen sie nutzen (etwa Produktion und Test)
-- Zur Schnittstelle zählt alles, was Aufrufer wissen müssen: Typen, Invarianten, Reihenfolge, Fehler, Konfiguration
+## C. Modularity and abstraction
+- Missing: a new variant requires changes in many files (prove with `git log`); a registry, interface or data table would bring it down to one place
+- Missing: logic testable only through the UI or with a real network
+- Too much: interface with one implementation, wrapper with one caller, pass-through layers, configuration nobody sets
+- Wide interfaces: callers must know ordering or internals; many boolean parameters
+- Internals are imported from outside, no public surface per module
+- Deletion test: if the complexity disappears along with the module, it was a pass-through. If it reappears at the callers, the module carries weight
+- A swappable interface only pays off once two implementations use it (such as production and test)
+- The interface includes everything callers must know: types, invariants, ordering, errors, configuration
 
-## D. Slop und toter Code
-- Unbenutzte Exporte, Dateien, Abhängigkeiten, Feature-Flags; auskommentierter Code
-- `v2`, `new`, `old`, `legacy`, `copy` in Namen; Kompatibilitätsschichten ohne externe Nutzer
-- Halbfertiges: Stubs, `todo!()`, `NotImplementedError`, fest verdrahtete Rückgaben, UI ohne Funktion
-- Defensive Prüfungen auf Werte, die der Typ ausschließt
+## D. Slop and dead code
+- Unused exports, files, dependencies, feature flags; commented-out code
+- `v2`, `new`, `old`, `legacy`, `copy` in names; compatibility layers without external users
+- Half-finished: stubs, `todo!()`, `NotImplementedError`, hard-wired return values, UI without function
+- Defensive checks for values the type rules out
 
-## E. Ausreden und Workarounds
-- Kommentare mit: TODO, FIXME, HACK, XXX, temporär, vorerst, fürs Erste, Workaround, Notlösung, eigentlich, sollte, nicht ändern, "for now", "temporary", "good enough", "should be fine", "later"
-- Lange Rechtfertigungen neben ungewöhnlichem Code
-- Unterdrückungen: `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `#[allow(`, `# noqa`, `# type: ignore`, `@SuppressWarnings`, `swiftlint:disable`
-- Timing-Flicken: `setTimeout`, `requestAnimationFrame`, `sleep`, Retries ohne belegte Ursache
-- Dieselben Rechtfertigungen in `CLAUDE.md`, Regeln oder Docs
+## E. Excuses and workarounds
+- Comments with: TODO, FIXME, HACK, XXX, "temporary", "for the time being", "for now", "workaround", "stopgap", "do not change", "good enough", "should be fine", "later"; in German codebases also: "temporär", "vorerst", "fürs Erste", "Notlösung", "eigentlich", "sollte", "nicht ändern"
+- Long justifications next to unusual code
+- Suppressions: `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `#[allow(`, `# noqa`, `# type: ignore`, `@SuppressWarnings`, `swiftlint:disable`
+- Timing patches: `setTimeout`, `requestAnimationFrame`, `sleep`, retries without a proven cause
+- The same justifications in `CLAUDE.md`, rules or docs
 
-**Kommentare einordnen** (beginne bei den Dateien mit den meisten). Jeder bekommt eine Klasse:
-1. **Rauschen** (erzählt den Code nach, Überschriften, auskommentierter Code): löschen
-2. **Veraltet oder widerspricht dem Code:** löschen, Widerspruch als Fund prüfen
-3. **Ausrede** (rechtfertigt einen Workaround): das ist ein Fund über den Code, nicht über den Kommentar. Löschen erst zusammen mit dem Fix
-4. **Warnung** ("nicht ändern", Reihenfolge, Invariante): in Typ, Test oder Lint übersetzen, dann löschen
-5. **Fremdes Verhalten, das niemand ändern kann:** behalten
-Berichte Anzahl je Klasse; ausführlich nur 3 und 4. Doc-Kommentare mit Rechtfertigungen zählen wie Ausreden.
+**Classify comments** (start with the files that have the most). Each one gets a class:
+1. **Noise** (retells the code, headings, commented-out code): delete
+2. **Outdated or contradicts the code:** delete, check the contradiction as a finding
+3. **Excuse** (justifies a workaround): this is a finding about the code, not about the comment. Delete only together with the fix
+4. **Warning** ("do not change", ordering, invariant): translate into a type, test or lint, then delete
+5. **Foreign behavior that nobody can change:** keep
+Report the count per class; in detail only 3 and 4. Doc comments with justifications count like excuses.
 
-## F. Typen und Fehler
-- `any`, `as`, `!`, `unwrap`, `expect`, `try!`, `as!`, `Object`, ungetypte Maps
-- Externe Daten ohne Parsen an der Grenze
-- Verschluckte Fehler, leeres `catch`, `except Exception`, stille Standardwerte, nur geloggt statt behandelt
-- Zustände, die nicht existieren dürften, aber darstellbar sind
-- Fehlerpfade, die offen versagen oder Interna preisgeben: Auth- oder Rechteprüfung, die bei einer Exception durchläuft; Standardwert "erlaubt" bei Parse-Fehlern; Stacktraces, Pfade oder SQL in Antworten an Clients
-- Nicht abgebrochene Tasks, Listener ohne Abmeldung, Races, halb angewendete Schreibvorgänge
+## F. Types and errors
+- `any`, `as`, `!`, `unwrap`, `expect`, `try!`, `as!`, `Object`, untyped maps
+- External data without parsing at the boundary
+- Swallowed errors, empty `catch`, `except Exception`, silent default values, only logged instead of handled
+- States that should not exist but can be represented
+- Error paths that fail open or reveal internals: auth or permission check that passes on an exception; default "allowed" on parse errors; stack traces, paths or SQL in responses to clients
+- Uncancelled tasks, listeners without unsubscribe, races, half-applied writes
 
-## G. Tests und Leitplanken
-- Kritische oder oft geänderte Teile ohne Test
-- Tests, die nur Mocks prüfen, Implementierung festnageln oder nicht scheitern können; übersprungene Tests
-- Fehlende oder aufgeweichte Lint-, Typ- und CI-Regeln
-- Keine Möglichkeit, die App automatisiert zu bedienen
+## G. Tests and guardrails
+- Critical or frequently changed parts without a test
+- Tests that only check mocks, nail down the implementation or cannot fail; skipped tests
+- Missing or softened lint, type and CI rules
+- No way to operate the app automatically
 
-## H. Sicherheit
-Nur Auffälliges: Geheimnisse im Repo (Werte nie ausgeben), ungeprüfte Eingaben in Shell, SQL oder Pfade, zu weite Berechtigungen. Für Tiefe `/security-review` empfehlen.
+## H. Security
+Only the conspicuous: secrets in the repo (never print values), unchecked input into shell, SQL or paths, permissions that are too broad. For depth recommend `/security-review`.

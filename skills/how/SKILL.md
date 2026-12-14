@@ -1,11 +1,11 @@
 ---
 name: how
-description: Erklärt, wie ein Teil der Codebase funktioniert und wo etwas hingehört.
+description: Explains how a part of the codebase works and where something belongs.
 disable-model-invocation: true
 ---
 
-Frage: $ARGUMENTS
+Question: $ARGUMENTS
 
-Starte einen `Explore`-Agent mit der Frage und diesem Auftrag: Erkläre für einen erfahrenen Entwickler, der den Bereich nicht kennt, Aufbau, Laufzeitablauf, Besitzer des States und Modulgrenzen, mit `datei:zeile`. Ändere nichts.
+Start an `Explore` agent with the question and this task: explain, for an experienced developer who does not know the area, structure, runtime flow, owners of the state and module boundaries, with `file:line`. Change nothing.
 
-Ist der Umfang unklar, nenne deine Auslegung und leg los. Gib das Ergebnis weiter, ohne es umzuschreiben.
+If the scope is unclear, name your interpretation and get going. Pass the result on without rewriting it.

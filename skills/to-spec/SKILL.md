@@ -1,29 +1,29 @@
 ---
 name: to-spec
-description: Macht aus Gespräch oder Konzept eine umfangreiche Spec, die ein Agent ohne Rückfragen abarbeiten kann.
+description: Turns a conversation or concept into an extensive spec that an agent can work through without follow-up questions.
 disable-model-invocation: true
-argument-hint: "[Name oder Konzeptdatei]"
+argument-hint: "[name or concept file]"
 ---
 
 # To-Spec
 
-Thema: $ARGUMENTS
+Topic: $ARGUMENTS
 
-Eine Spec ist ein Arbeitsauftrag für einen Agent, der dieses Gespräch nicht kennt. Kein neues Interview.
+A spec is a work order for an agent that does not know this conversation. No new interview.
 
-Ablageorte und Format aus `.cstack/project.md` und `docs/specs/README.md` gelten vor diesem Skill. Lies vor dem Schreiben die größte vorhandene Spec des Projekts und triff deren Tiefe und Dichte.
+Storage locations and format from `.cstack/project.md` and `docs/specs/README.md` take precedence over this skill. Before writing, read the project's largest existing spec and match its depth and density.
 
-## Maßstab
+## Standard
 
-Nichts muss erraten werden. Ein kleines Feature hat typischerweise 150 bis 250 Zeilen, ein Modul oder Umbau 350 bis 700, dicht geschrieben. Größeres in mehrere Specs mit Verweisen teilen. Länge entsteht aus Entscheidungen, nie aus Wiederholung.
+Nothing has to be guessed. A small feature typically has 150 to 250 lines, a module or restructuring 350 to 700, densely written. Split anything larger into several specs with references. Length comes from decisions, never from repetition.
 
-## Vorgehen
+## Procedure
 
-1. **Untersuchen.** Lies Konzept und betroffenen Code, bei mehreren Bereichen mit parallelen Agents: vorhandene Bausteine, echte Namen, Build-Ziele, Testmuster. Bei Problemen messen statt vermuten.
-2. **Offenes zuerst.** Nenne die geplanten Prüfstellen und Entscheidungen, die weder Gespräch noch Code beantworten. Sind es viele, empfiehl `/cstack:grill-me`.
-3. **Schreiben** nach `template.md`, Abschnitt für Abschnitt in `docs/specs/<name-kebab>.md`.
-4. **Zwei Reviews durch frische Agents:** Faktencheck gegen den Code; Kaltstart ("Wo müsstest du raten? Welches Fertig-Kriterium ist nicht prüfbar? Welches Verhalten fehlt in den Paketen?"). Funde beheben.
-5. **Freigabe.** Zeig Pfad, Pakete, Annahmen und Offenes. Setz den Status erst nach dem OK auf `freigegeben` und nenne den Start:
+1. **Investigate.** Read the concept and the affected code, for several areas with parallel agents: existing building blocks, real names, build targets, test patterns. For problems, measure instead of guessing.
+2. **Open points first.** Name the planned check points and decisions that neither the conversation nor the code answers. If there are many, recommend `/cstack:grill-me`.
+3. **Write** according to `template.md`, section by section into `docs/specs/<name-kebab>.md`.
+4. **Two reviews by fresh agents:** fact check against the code; cold start ("Where would you have to guess? Which done criterion cannot be verified? Which behavior is missing from the packages?"). Fix the findings.
+5. **Approval.** Show path, packages, assumptions and open points. Set the status to `approved` only after the OK and name the start:
 
        /cstack:work docs/specs/<name>.md
-       /cstack:orchestrate docs/specs/<name>.md   (mit Subagents)
+       /cstack:orchestrate docs/specs/<name>.md   (with subagents)

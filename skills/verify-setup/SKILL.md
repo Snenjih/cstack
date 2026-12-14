@@ -1,45 +1,45 @@
 ---
 name: verify-setup
-description: Erzeugt oder pflegt für das aktuelle Projekt einen Skill, der die laufende App wie ein Nutzer bedient und Verhalten belegt.
+description: Creates or maintains a skill for the current project that operates the running app like a user and proves behavior.
 disable-model-invocation: true
 ---
 
 # Verify-Setup
 
-Ergebnis ist `.claude/skills/verify-<app>/`. Gibt es ihn schon, folge dem Abschnitt "Pflegen".
-Schreib für einen Agent, der die App nie gesehen hat.
+The result is `.claude/skills/verify-<app>/`. If it already exists, follow the section "Maintain".
+Write for an agent that has never seen the app.
 
-## 1. Das Repo befragen, nicht den Nutzer
+## 1. Question the repo, not the user
 
-- **Oberfläche:** Was bedient der Nutzer (Web, Desktop, CLI, API, Library)?
-- **Start:** der dokumentierte Befehl, Ports, Umgebungsvariablen, Testdaten, Login
-- **Steuern:** vorhandene Harnesses zuerst, sonst `surfaces.md`
-- **Beobachten:** Screenshots, Ausgaben, Logs, Dateien, Datenbankzustand
-- **Isolieren:** Kann eine zweite Instanz neben der des Nutzers laufen?
+- **Surface:** what does the user operate (web, desktop, CLI, API, library)?
+- **Start:** the documented command, ports, environment variables, test data, login
+- **Control:** existing harnesses first, otherwise `surfaces.md`
+- **Observe:** screenshots, output, logs, files, database state
+- **Isolate:** can a second instance run next to the user's?
 
-Startet das Projekt so nicht, behebe oder melde das zuerst. Blockiert nur eine fürs Verhalten unerhebliche Datei den Start, darf der Skill sie anlegen, als Prüfgerüst markiert, und beim Aufräumen entfernen.
+If the project does not start this way, fix or report that first. If only a file that is irrelevant to the behavior blocks the start, the skill may create it, marked as test scaffolding, and remove it during cleanup.
 
-## 2. Skill erzeugen
+## 2. Create the skill
 
-`SKILL.md` mit `name: verify-<app>` und einer `description`, die App und Anlass nennt, damit Agents ihn selbst finden. Abschnitte, ohne Platzhalter:
+`SKILL.md` with `name: verify-<app>` and a `description` that names app and occasion, so agents find it themselves. Sections, without placeholders:
 
-- **Start**, auch aus leerem Datenverzeichnis samt Migrationen und Testdaten, und woran man erkennt, dass die App benutzbar ist (ein antwortender Prozess reicht nicht)
-- **Doctor:** lesende Prüfung, ob wirklich die eigene Instanz mit aktuellem Stand läuft
-- **Bedienen:** echte Befehle und stabile Selektoren aus diesem Repo
-- **Belege:** was wohin gespeichert wird, Aktion und Ergebnis, auch Seiteneffekte. Der echte Nutzerweg zählt, keine internen Setter oder Test-Endpunkte. Was ein Dry-Run oder Testmodus wirklich auslässt, wird an Dateien, Netz und git beobachtet
-- **Aufräumen:** nur selbst gestartete Prozesse beenden, Belege behalten
-- **Grenzen:** was hier nicht prüfbar ist
-- **Hilfsskripte:** ausführbar, mit gezeigtem Aufruf
+- **Start**, also from an empty data directory including migrations and test data, and how to recognize that the app is usable (a responding process is not enough)
+- **Doctor:** read-only check whether your own instance with the current state is really running
+- **Operate:** real commands and stable selectors from this repo
+- **Evidence:** what gets stored where, action and result, also side effects. The real user path counts, no internal setters or test endpoints. What a dry run or test mode really leaves out is observed in files, network and git
+- **Cleanup:** end only processes you started yourself, keep evidence
+- **Limits:** what cannot be verified here
+- **Helper scripts:** executable, with the call shown
 
-Dazu `features/README.md` (Index, gemeinsame Voraussetzungen) und `features/<name>.md` für die drei bis fünf wichtigsten Funktionen, aufgebaut wie `feature-example.md`. Jede nennt **alle** Einstiege. Fehlt für einen Weg eine Voraussetzung, meldet er das als nicht erfüllt und der Grund steht unter Stolperfallen. Ein Weg wird nie abgeschwächt, damit er besteht, und ein Einstieg gilt nie als geprüft, weil ein anderer funktioniert hat.
+Plus `features/README.md` (index, shared preconditions) and `features/<name>.md` for the three to five most important functions, structured like `feature-example.md`. Each names **all** entry points. If a precondition is missing for a path, it reports that path as not met and the reason is listed under pitfalls. A path is never weakened so that it passes, and an entry point never counts as verified because another one worked.
 
-## 3. Beweisen
+## 3. Prove
 
-Führe den Skill einmal vollständig aus: Start, Doctor, eine Funktion, Beleg, Aufräumen. Prüfe, dass der Beleg noch da ist. Räume auch nach jedem Fehlversuch auf. Ein nie ausgeführter Skill ist ein Entwurf, sag das dann. Lief der Beweis in einem Ersatz für das echte Ziel (Container, lokaler Stack), nenne die Schritte, die damit ungeprüft bleiben.
+Run the skill completely once: start, doctor, one function, evidence, cleanup. Check that the evidence is still there. Clean up after every failed attempt too. A skill that was never run is a draft, then say so. If the proof ran in a substitute for the real target (container, local stack), name the steps that remain unverified because of it.
 
-## Pflegen
+## Maintain
 
-1. Gleiche den Index mit den Feature-Dateien ab, vergleiche jede Datei mit dem Code und suche in den letzten Änderungen nach fehlenden Funktionen.
-2. Fahre jede Funktion einmal live, auch wenn der Code unverändert aussieht. Nach jedem Fehlschlag zuerst Doctor.
-3. Veraltete Beschreibung oder Harness-Lücke: im verify-Skill korrigieren und erneut fahren. Kaputtes Verhalten der App: melden, nicht in der Doku wegschreiben und keinen Produktcode ändern.
-4. Ende mit genau einem Ergebnis: **sauber** (alles geprüft, nichts zu ändern), **geändert** (belegte Korrekturen) oder **blockiert** (was verhindert hat, alles zu prüfen).
+1. Reconcile the index with the feature files, compare each file with the code and search the latest changes for missing functions.
+2. Drive every function live once, even if the code looks unchanged. After every failure, doctor first.
+3. Outdated description or harness gap: correct it in the verify skill and drive again. Broken behavior of the app: report it, do not write it away in the docs and change no product code.
+4. End with exactly one result: **clean** (everything checked, nothing to change), **changed** (evidenced corrections) or **blocked** (what prevented checking everything).

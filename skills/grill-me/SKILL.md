@@ -1,14 +1,14 @@
 ---
 name: grill-me
-description: Hartnäckiges Interview, um ein Vorhaben auszuarbeiten.
+description: Relentless interview to work out an undertaking.
 disable-model-invocation: true
-argument-hint: "[Vorhaben]"
+argument-hint: "[undertaking]"
 ---
 
-Rufe das Skill-Tool mit "cstack:grilling" auf. Vorhaben: $ARGUMENTS
+Call the Skill tool with "cstack:grilling". Undertaking: $ARGUMENTS
 
-Zusätzlich während des Interviews:
-- Sagt der Nutzer, wie etwas heute funktioniert, prüf es am Code und nenne Widersprüche.
-- Ist ein Begriff unscharf oder doppeldeutig, schlag einen Namen vor. Geklärte Fachbegriffe kommen sofort ins Glossar des Projekts (ohne eigenes: `docs/glossary.md`), ein bis zwei Sätze je Begriff, ohne Umsetzungsdetails.
+Additionally during the interview:
+- When the user says how something works today, check it in the code and name contradictions.
+- If a term is vague or ambiguous, propose a name. Clarified technical terms go straight into the project glossary (without one of its own: `docs/glossary.md`), one to two sentences per term, without implementation details.
 
-Ist alles geklärt und bestätigt, fasse die Entscheidungen zusammen und nenne den nächsten Schritt: `/cstack:to-concept` oder `/cstack:to-spec`.
+Once everything is clarified and confirmed, summarize the decisions and name the next step: `/cstack:to-concept` or `/cstack:to-spec`.

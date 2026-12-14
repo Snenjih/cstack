@@ -1,51 +1,51 @@
 ---
 name: setup
-description: Verbindet cstack mit einem Projekt (Ziele, Ablageorte, Befehle, Regeln) und richtet auf Wunsch Checks und Verifikation ein.
+description: Connects cstack with a project (goals, storage locations, commands, rules) and on request sets up checks and verification.
 disable-model-invocation: true
 argument-hint: "[docs]"
 ---
 
 # Setup
 
-Auftrag: $ARGUMENTS
+Job: $ARGUMENTS
 
-- Leeres oder fast leeres Projekt: folge `new-project.md`.
-- `docs` als Auftrag: folge "Pflege" in `docs.md`.
-- Sonst die Schritte unten.
+- Empty or nearly empty project: follow `new-project.md`.
+- `docs` as job: follow "Maintenance" in `docs.md`.
+- Otherwise the steps below.
 
-Ergebnis: `.cstack/project.md` und ein Verweis in der `CLAUDE.md`. Erneutes Ausführen aktualisiert beides.
+Result: `.cstack/project.md` and a reference in the `CLAUDE.md`. Running it again updates both.
 
-## 1. Erkunden
+## 1. Explore
 
-Lies `CLAUDE.md`, README, Manifeste, CI und die Ordner: Sprachen, Befehle für Start, Test, Lint, Build, vorhandene Konzepte, Specs, Tasks, Roadmap, ADRs, deren Benennung, vorhandene Skills und Regeln. **Vorhandene Orte und Formate werden übernommen, nichts wird verschoben.**
+Read `CLAUDE.md`, README, manifests, CI and the folders: languages, commands for start, test, lint, build, existing concepts, specs, tasks, roadmap, ADRs, their naming, existing skills and rules. **Existing locations and formats are adopted, nothing is moved.**
 
-## 2. Fragen
+## 2. Ask
 
-Nur was der Code nicht beantwortet, in einer Runde mit Empfehlung: Ziel des Projekts, was es nicht sein soll, Qualitätsprioritäten, Dinge, die ein Agent nie darf, Umgang mit Git (Branches, Commits durch den Agent), ob `.cstack/log/` eingecheckt wird.
+Only what the code does not answer, in one round with a recommendation: goal of the project, what it should not be, quality priorities, things an agent must never do, handling of git (branches, commits by the agent), whether `.cstack/log/` is checked in.
 
-## 3. Zeigen, dann schreiben
+## 3. Show, then write
 
-Zeig den Entwurf und warte auf ein OK. `.cstack/project.md`, unter 100 Zeilen:
+Show the draft and wait for an OK. `.cstack/project.md`, under 100 lines:
 
-- **Ziel** und Nicht-Ziele
-- **Stack und Befehle** (nur ausgeführte und funktionierende; sonst als ungeprüft markiert)
-- **Architektur:** Module, Grenzen, wo Neues hingehört
-- **Ablage:** Konzepte (`docs/concepts/`), Specs (`docs/specs/`), Tasks und Roadmap (`docs/tasks/`), Audits (`docs/audit/`), Protokolle (`.cstack/log/`), jeweils mit Benennung und Vorlage
-- **Regeln:** Verbote, Stopp-Bedingungen, Git-Umgang
-- **Stand der Absicherung:** `check.sh`, verify-Skill, Lücken
+- **Goal** and non-goals
+- **Stack and commands** (only executed and working ones; otherwise marked as unverified)
+- **Architecture:** modules, boundaries, where new things belong
+- **Storage:** concepts (`docs/concepts/`), specs (`docs/specs/`), tasks and roadmap (`docs/tasks/`), audits (`docs/audit/`), logs (`.cstack/log/`), each with naming and template
+- **Rules:** prohibitions, stop conditions, git handling
+- **State of safeguards:** `check.sh`, verify skill, gaps
 
-Ergänze in der `CLAUDE.md` des Projekts (anlegen, falls keine da ist) nur:
+In the project's `CLAUDE.md` (create it if there is none) add only:
 
     ## cstack
     @.cstack/project.md
-    Für Aufgaben `/cstack:work` nutzen.
+    Use `/cstack:work` for tasks.
 
-Widerspricht die vorhandene `CLAUDE.md` den Angaben oder dem Code, melde das statt es zu überschreiben.
+If the existing `CLAUDE.md` contradicts the information or the code, report that instead of overwriting it.
 
-## 4. Docs ordnen
+## 4. Organize docs
 
-Fehlt eine Struktur oder ist sie unklar, folge `docs.md`: Vorschlag zeigen, nach OK anlegen.
+If a structure is missing or unclear, follow `docs.md`: show a proposal, create it after an OK.
 
-## 5. Absicherung anbieten
+## 5. Offer safeguards
 
-Biete nacheinander an: `../guard/SKILL.md`, dann `../verify-setup/SKILL.md`. Optional zum Schluss `../audit/SKILL.md` für den Ausgangsstand.
+Offer in turn: `../guard/SKILL.md`, then `../verify-setup/SKILL.md`. Optionally at the end `../audit/SKILL.md` for the baseline.
