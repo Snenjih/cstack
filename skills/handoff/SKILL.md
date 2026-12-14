@@ -1,20 +1,20 @@
 ---
 name: handoff
-description: Pausiert Arbeit sauber oder nimmt sie in einer neuen Session wieder auf.
+description: Pauses work cleanly or resumes it in a new session.
 disable-model-invocation: true
 argument-hint: "[pause|resume]"
 ---
 
-Modus: $ARGUMENTS (ohne Angabe: `resume`, wenn diese Session neu ist und `.cstack/handoff.md` existiert, sonst `pause`)
+Mode: $ARGUMENTS (if none is given: `resume` if this session is new and `.cstack/handoff.md` exists, otherwise `pause`)
 
 ## pause
 
-1. Beende den laufenden Schritt oder nimm ihn zurück. Beginne nichts Neues. Kein Push, kein PR.
-2. Schreib `.cstack/handoff.md`: Ziel und Fertig-Kriterien, Stand (bewiesen und unbewiesen getrennt), Entscheidungen mit Grund, Branch und nicht committete Änderungen, Stolperfallen, erste nächste Aktion.
-3. Committe nur, wenn der Nutzer das will.
+1. Finish the running step or revert it. Start nothing new. No push, no PR.
+2. Write `.cstack/handoff.md`: goal and done criteria, state (proven and unproven separately), decisions with reason, branch and uncommitted changes, pitfalls, first next action.
+3. Commit only if the user wants it.
 
 ## resume
 
-1. Lies die Notiz, `git status`, `git log` und `git diff`. Weicht der Stand ab, sag das.
-2. Übernimm getroffene Entscheidungen. Prüfe als erledigt Gemeldetes am echten Artefakt, ohne es neu zu bauen.
-3. Nenne den Wiedereinstieg und arbeite mit `../work/SKILL.md` weiter.
+1. Read the note, `git status`, `git log` and `git diff`. If the state differs, say so.
+2. Adopt decisions already made. Check what was reported as done on the real artifact, without rebuilding it.
+3. Name the point of re-entry and continue with `../work/SKILL.md`.

@@ -1,12 +1,12 @@
 # Bugfix
 
-Geheimnisse in gezeigten Ausgaben und Logs durch `<REDACTED>` ersetzen.
+Replace secrets in shown output and logs with `<REDACTED>`.
 
-1. **Roter Befehl.** Baue einen Befehl (Test, Skript, `curl`, Browser-Lauf), der genau am gemeldeten Symptom scheitert, und führe ihn aus. Er soll schnell, wiederholbar und ohne Menschen laufen. Vorher keine Ursachen-Theorie. Tritt der Fehler nur manchmal auf, erhöhe die Quote (Schleife, Last, engere Zeitfenster). Geht kein solcher Befehl, sag, was du versucht hast, und frag nach Zugang oder Aufzeichnungen.
-2. **Verkleinern.** Streiche Eingaben, Aufrufer, Konfiguration und Schritte einzeln, bis jeder verbliebene Teil nötig ist, damit es rot bleibt.
-3. **Hypothesen.** Schreib 3 bis 5 auf, nach Wahrscheinlichkeit, jede mit einer Vorhersage: "Ist X die Ursache, dann ändert Y das Ergebnis so." Zeig die Liste und mach ohne Antwort weiter.
-4. **Messen.** Jede Probe prüft eine Vorhersage, eine Variable je Lauf: Debugger vor Logs. Jede Debug-Ausgabe bekommt ein gemeinsames Präfix wie `[DEBUG-a4f2]`.
-5. **Test.** Mach aus der verkleinerten Reproduktion einen fehlschlagenden Test an der Stelle, an der der Fehler wirklich entsteht (Sequence Verifiable Units). Reicht keine vorhandene Schnittstelle dafür, ist das ein eigener Befund über die Architektur: melden statt einen Test zu schreiben, der nichts absichert.
-6. **Beheben.** Behebe die Ursache und jede weitere Stelle mit demselben Fehler (Fix Root Causes). Ein Guard ist nur dann ein Fix, wenn der behandelte Zustand legitim ist. Scheiterten zwei Fixes mit derselben Annahme, gilt Attack the Premise.
-7. **Beweisen.** Test und der ursprüngliche, unverkleinerte Befehl vorher rot, nachher grün.
-8. **Aufräumen.** Per grep nach dem Präfix alle Debug-Ausgaben entfernen, Wegwerfskripte und Änderungen aus widerlegten Vermutungen zurücknehmen. Nenne im Bericht die zutreffende Hypothese.
+1. **Red command.** Build a command (test, script, `curl`, browser run) that fails exactly on the reported symptom, and run it. It should run fast, repeatably and without humans. No theory about the cause before that. If the error only occurs sometimes, raise the rate (loop, load, tighter time windows). If no such command is possible, say what you tried and ask for access or recordings.
+2. **Shrink.** Remove inputs, callers, configuration and steps one by one until every remaining part is necessary to keep it red.
+3. **Hypotheses.** Write down 3 to 5, by likelihood, each with a prediction: "If X is the cause, then Y changes the result like this." Show the list and continue without an answer.
+4. **Measure.** Every probe tests one prediction, one variable per run: debugger before logs. Every debug output gets a common prefix such as `[DEBUG-a4f2]`.
+5. **Test.** Turn the shrunken reproduction into a failing test at the spot where the error actually arises (Sequence Verifiable Units). If no existing interface is enough for that, this is a finding of its own about the architecture: report it instead of writing a test that secures nothing.
+6. **Fix.** Fix the cause and every other spot with the same error (Fix Root Causes). A guard is only a fix if the handled state is legitimate. If two fixes with the same assumption failed, Attack the Premise applies.
+7. **Prove.** Test and the original, unshrunken command red before, green after.
+8. **Clean up.** Remove all debug output by grepping for the prefix, revert throwaway scripts and changes from disproven guesses. Name the correct hypothesis in the report.

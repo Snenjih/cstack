@@ -1,29 +1,29 @@
-# Notizen suchen
+# Search notes
 
-Der Nutzer findet Notizen über Titel oder Text und unterscheidet "keine Treffer" von "Suche nicht verfügbar".
+The user finds notes by title or text and distinguishes "no matches" from "search unavailable".
 
-## Teilfunktionen
-- `suche-treffer`: Treffer in Titel und Text
-- `suche-leer`: leerer Zustand ohne Treffer
-- `suche-cli`: dieselben Treffer im Terminal
+## Sub-functions
+- `search-hits`: matches in title and text
+- `search-empty`: empty state without matches
+- `search-cli`: the same matches in the terminal
 
-## Wege dorthin (Nutzersicht)
-- Button "Suchen" in der Werkzeugleiste
-- Taste `/` außerhalb eines Eingabefelds
-- `notes search <begriff>` im Terminal
+## Ways there (user view)
+- "Search" button in the toolbar
+- `/` key outside an input field
+- `notes search <term>` in the terminal
 
-## Bedienen
-Voraussetzung: App läuft mit Wegwerf-Datenverzeichnis, Notiz "Quartalsplan" mit Text "Budgetentwurf" ist angelegt.
+## Operate
+Precondition: the app runs with a throwaway data directory, note "Quarterly plan" with text "Budget draft" has been created.
 
-| Aktion | Befehl | Erwartet |
+| Action | Command | Expected |
 |---|---|---|
-| Suche öffnen | Klick auf Rolle `button`, Name "Suchen" | Dialog mit fokussiertem Suchfeld |
-| Texttreffer | "Budget" eingeben | "Quartalsplan" in der Liste |
-| Ohne Treffer | "Vulkan" eingeben | Status "Keine Notizen gefunden" |
-| CLI | `notes search Budget --format json` | Exit 0, ein Objekt "Quartalsplan" |
+| Open search | click on role `button`, name "Search" | dialog with focused search field |
+| Text match | type "Budget" | "Quarterly plan" in the list |
+| No match | type "Volcano" | status "No notes found" |
+| CLI | `notes search Budget --format json` | exit 0, one object "Quarterly plan" |
 
-Beleg: Screenshot und ARIA-Snapshot der Trefferliste, CLI-Ausgabe mit Exit-Code.
+Evidence: screenshot and ARIA snapshot of the result list, CLI output with exit code.
 
-## Stolperfallen
-- `/` im Editor schreibt das Zeichen, statt die Suche zu öffnen.
-- Auf Liste oder Leerzustand warten, nicht auf eine feste Zeit.
+## Pitfalls
+- `/` in the editor types the character instead of opening the search.
+- Wait for the list or empty state, not for a fixed time.

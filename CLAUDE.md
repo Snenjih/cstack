@@ -1,8 +1,8 @@
 # cstack
 
-Claude-Code-Plugin.
+Claude Code plugin.
 
-- Inhalte nativ für Claude Code schreiben (keine Cursor-Namen, Slugs oder `.mdc`).
-- Nur übernehmen, was wirklich genutzt wird, ein Baustein nach dem anderen.
-- Übernommenes mit Quelle in `CREDITS.md` eintragen (alle Vorlagen sind MIT).
-- Nach Änderungen: `claude plugin validate .`
+- Write content natively for Claude Code (no Cursor names, slugs or `.mdc`).
+- Only adopt what is actually used, one building block at a time.
+- Record anything adopted, with its source, in `CREDITS.md` (all templates are MIT).
+- After changes: `claude plugin validate .`

@@ -59,7 +59,7 @@ def main():
     if sys.argv[1:] == ["--baseline"]:
         BASELINE.parent.mkdir(exist_ok=True)
         BASELINE.write_text("".join(f"{n}\t{name}\n" for name, n in sorted(now.items())))
-        print(f"{sum(now.values())} Kommentarzeilen in {len(now)} Dateien als Ausgangsstand")
+        print(f"{sum(now.values())} comment lines in {len(now)} files as baseline")
         return 0
     allowed = {}
     if BASELINE.exists():
@@ -68,10 +68,10 @@ def main():
             allowed[name] = int(n)
     grown = {name: n for name, n in now.items() if n > allowed.get(name, 0)}
     for name, n in sorted(grown.items()):
-        print(f"{name}: {n} Kommentarzeilen, erlaubt {allowed.get(name, 0)}")
+        print(f"{name}: {n} comment lines, allowed {allowed.get(name, 0)}")
     if grown:
-        print("Entferne die neuen Kommentare. Erklärt einer etwas Überraschendes: benenne, "
-              "typisiere oder teste es. Den Ausgangsstand hebt nur der Nutzer an.")
+        print("Remove the new comments. If one explains something surprising: name, "
+              "type or test it instead. Only the user raises the baseline.")
     return 1 if grown else 0
 
 

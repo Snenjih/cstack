@@ -1,20 +1,20 @@
-# PR-Beschreibung
+# PR description
 
-Gibt das Repo eine PR-Vorlage oder Sprache vor, gilt diese. Begriffe aus `GLOSSARY.md` verwenden, falls vorhanden. Der Text ist in unter einer Minute lesbar: keine Einleitung, keine vollständige Dateiliste, keine Protokolle (verlinken). Er beschreibt den tatsächlichen Diff, nicht den Plan.
+If the repo prescribes a PR template or language, that applies. Use terms from `GLOSSARY.md` if present. The text is readable in under a minute: no introduction, no complete file list, no logs (link them). It describes the actual diff, not the plan.
 
-## Zusammenfassung
+## Summary
 
-Ein Satz zum Problem, dann die kleinste Darstellung, die den Kern zeigt. Meist reicht eine.
+One sentence about the problem, then the smallest representation that shows the core. Usually one is enough.
 
-| Es ändert sich | Darstellung |
+| What changes | Representation |
 |---|---|
-| Logik, Algorithmus | Pseudocode |
-| Laufzeitablauf | Aufrufbaum |
-| UI-Aufbau | Komponentenbaum mit relevantem State und Modulgrenzen |
-| Dateien, Zuständigkeiten | flacher Dateibaum mit einem Stichwort je Eintrag |
-| Zusammenspiel, Datenfluss | Mermaid |
+| Logic, algorithm | pseudocode |
+| Runtime flow | call tree |
+| UI structure | component tree with relevant state and module boundaries |
+| Files, responsibilities | flat file tree with one keyword per entry |
+| Interaction, data flow | Mermaid |
 
-Besteht die Struktur schon, zeig sie als `diff`:
+If the structure already exists, show it as a `diff`:
 
 ```diff
  submitForm
@@ -23,24 +23,24 @@ Besteht die Struktur schon, zeig sie als `diff`:
      launchAgent
 ```
 
-Ist das meiste neu, zeig den ganzen Block ohne `diff`.
+If most of it is new, show the whole block without `diff`.
 
-## Beleg
+## Evidence
 
-**Vorher** und **nachher** aus echten Läufen: Screenshot bei sichtbaren Änderungen, sonst Test- oder Befehlsausgabe, am besten der Test, der vorher scheitert und jetzt besteht. Was nicht geprüft werden konnte, steht als "nicht geprüft" mit Grund da. Keine Belege erfinden, keine Geheimnisse zeigen.
+**Before** and **after** from real runs: a screenshot for visible changes, otherwise test or command output, ideally the test that failed before and passes now. What could not be verified is listed as "not verified" with a reason. Do not invent evidence, show no secrets.
 
-## Review-Hinweise
+## Review notes
 
-Nur wenn der Diff nicht für sich spricht:
+Only if the diff does not speak for itself:
 
-- **Einstieg:** wo man anfängt und in welcher Reihenfolge
-- **Mechanisch:** generierte oder umbenannte Teile, die man überfliegen kann
-- **Genau prüfen:** riskante Verhaltensänderungen
+- **Entry point:** where to start and in which order
+- **Mechanical:** generated or renamed parts that can be skimmed
+- **Check closely:** risky behavior changes
 
-Issue, Design-Doc oder Dashboard verlinken, wenn sie die Absicht erklären.
+Link the issue, design doc or dashboard if they explain the intent.
 
-## Merge-Risiko
+## Merge risk
 
-- **Tür:** umkehrbar oder nicht umkehrbar (Daten, Migration, Format, veröffentlichte Schnittstelle)
-- **Betroffen:** was außerhalb des Diffs brechen oder sich anders verhalten kann
-- **Ausrollen:** Reihenfolge von Migration und Deploy, falls es eine gibt
+- **Door:** reversible or not reversible (data, migration, format, published interface)
+- **Affected:** what outside the diff can break or behave differently
+- **Rollout:** order of migration and deploy, if there is one

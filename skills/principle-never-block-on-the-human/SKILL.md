@@ -16,8 +16,8 @@ The human supervises asynchronously. Agents must stay unblocked. Make reasonable
 
 ## Decision log
 
-Proceeding without asking only works if the human can review the decisions afterwards. Keep the same log as `/cstack:work`: file `.cstack/log/<date>-<task>.md` (for specs: their section "Protokoll"). Add one line **immediately** with each decision, not at the end:
+Proceeding without asking only works if the human can review the decisions afterwards. Keep the same log as `/cstack:work`: file `.cstack/log/<date>-<task>.md` (for specs: their section "Log"). Add one line **immediately** with each decision, not at the end:
 
-| Zeit | Entscheidung | Grund | Verworfen | Beleg | Ergebnis |
+| Time | Decision | Reason | Rejected | Evidence | Result |
 
 Log choices between approaches, assumptions, deviations from the intent card or spec, reverted attempts and points you could not verify. Not every small step. At the end, name the path and the lines the human should check.

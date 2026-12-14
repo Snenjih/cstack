@@ -1,29 +1,29 @@
 # Credits
 
-Übernommene oder angepasste Inhalte, jeweils mit Quelle und Copyright-Vermerk der MIT-Lizenz.
+Adopted or adapted content, each with its source and the copyright notice of the MIT license. All content is written in English.
 
-| Baustein | Quelle | Änderungen |
+| Building block | Source | Changes |
 |---|---|---|
-| `skills/work`, `agents/verifier.md` | pstack (`poteto-mode`, Playbooks, `architect`, `correct`, Prinzipien) | Gekürzt, auf Deutsch, nativ für Claude Code, eigene Autonomie-Regeln und Intent-Karte |
-| `skills/verify-setup` | pstack (`create-verification-skill`, `maintain-verification-skill`) | Zusammengelegt, gekürzt, Tauri und Swift ergänzt |
-| `how`, `why`, `architect`, `arena`, `interrogate`, `blast-radius`, `correct`, `bro` | pstack | Gekürzt, auf Deutsch, Claude-Modelle |
-| `deslop` | pstack (`comment-sicko`, `no-comments`), cursor-team-kit (`deslop`) | Zusammengelegt |
-| `grilling`, `grill-me`, `to-spec` | mattpocock/skills @ b2fb441 | `to-spec` schreibt lokal statt in den Issue-Tracker |
-| `to-spec`, `to-concept` (Neufassung) | eigene Formate aus Ciel und Regie-utils | Auf mattpocock `to-spec` aufbauend ersetzt |
-| `principle-guard-the-context-window`, `principle-encode-lessons-in-structure` | pstack (Prinzipien) | Auf Deutsch, Guard-Regel aus dünner Vorlage neu ausformuliert |
-| `principles`, `in-your-own-words`, `work/playbooks/{investigation,performance,large}.md` | pstack (Prinzipien, `figure-it-out`, `show-me-your-work`) | Siebzehn Prinzipien in einer Datei, gekürzt, auf Deutsch |
-| `principle-never-block-on-the-human` | pstack (Prinzipien) | Entscheidungsprotokoll ergänzt |
-| `statechart` | pstack (`statechart`) | Nur Darstellungsregeln (Zustandsnamen, Kantenlimit, Regionen, Markierungen) übernommen, TLA+/Lean-Tooling weggelassen, auf Mermaid reduziert, auf Deutsch |
-| `reframe` | pstack (`reframe`), eigenes `in-your-own-words` | Auf Englisch, um Wiedergabe in eigenen Worten und Experten-Prompt ergänzt |
-| `agents/structure-reviewer.md` | thermos (`thermo-nuclear-code-quality-review`) | Gekürzt, auf Deutsch |
-| `handoff`, `reflect`, `work/playbooks/prototype.md`, Regeln in `work` | pstack (Playbooks, `reflect`), dyl-stack (`dyl-mode`) | Gekürzt, auf Deutsch |
-| `docs/CLAUDE.md` | pstack (Prinzipien, `poteto-mode`, `no-prose`, `correct`), eigene globale `CLAUDE.md` | Auf Ermessensfragen gekürzt, auf Englisch |
-| `audit` (`gate.md`, Verifier-Schritt, Verlauf, Abdeckung, Fehlerpfade in `checklist.md`) | Claude-BugHunter (`triage-validation`, `regression-hunting`, `hunt-exceptional-conditions`, Coverage-Ledger) | Ideen neu formuliert, auf Deutsch, von Security-Funden auf Code-Audit-Funde übertragen |
-| `skills/pr` | mattpocock/skills (`pr`), dessen Darstellungsauswahl aus `show-me` von Dex Horthy (Humanlayer); pstack (`make-pr-easy-to-review`) | Zusammengelegt, gekürzt, auf Deutsch, Konfliktprüfung und Freigaberegeln ergänzt |
-| `work/playbooks/bugfix.md`, Zusätze in `agents/verifier.md`, `audit`, `to-spec`, `to-concept`, `grill-me`, `reflect/writing.md`, Expand–Contract | mattpocock/skills (`diagnosing-bugs`, `code-review`, `improve-codebase-architecture`, `codebase-design`, `to-spec`, `to-tickets`, `wayfinder`, `domain-modeling`, `implement-spec`, `writing-for-agents`) | Einzelne Ideen, neu formuliert, auf Deutsch |
-| Zusätze in `verify-setup` (mit `feature-example.md`), `work/playbooks/performance.md` | pstack (`create-verification-skill`, `maintain-verification-skill`, `benchmark-checklist`) | Gekürzt, auf Deutsch |
-| `skills/orchestrate` | mattpocock/skills (`implement-spec`, `chief-of-staff`), pstack (`swarm`, `autopilot-full`, `poteto-mode`) | Einzelne Ideen, neu formuliert, auf Deutsch, ein Branch und Worktree, höchstens drei parallel |
-| Regelweise Umstellung in `guard` | cloudflare/oxlint-config (`migrate-oxlint-config`, Apache-2.0) | Nur das Vorgehen, neu formuliert |
+| `skills/work`, `agents/verifier.md` | pstack (`poteto-mode`, playbooks, `architect`, `correct`, principles) | Shortened, native to Claude Code, own autonomy rules and intent card |
+| `skills/verify-setup` | pstack (`create-verification-skill`, `maintain-verification-skill`) | Merged, shortened, Tauri and Swift added |
+| `how`, `why`, `architect`, `arena`, `interrogate`, `blast-radius`, `correct`, `bro` | pstack | Shortened, Claude models |
+| `deslop` | pstack (`comment-sicko`, `no-comments`), cursor-team-kit (`deslop`) | Merged |
+| `grilling`, `grill-me`, `to-spec` | mattpocock/skills @ b2fb441 | `to-spec` writes locally instead of into the issue tracker |
+| `to-spec`, `to-concept` (new version) | own formats from Ciel and Regie-utils | Replaced, building on mattpocock `to-spec` |
+| `principle-guard-the-context-window`, `principle-encode-lessons-in-structure` | pstack (principles) | Guard rule newly worded from a thin template |
+| `principles`, `in-your-own-words`, `work/playbooks/{investigation,performance,large}.md` | pstack (principles, `figure-it-out`, `show-me-your-work`) | Seventeen principles in one file, shortened |
+| `principle-never-block-on-the-human` | pstack (principles) | Decision log added |
+| `statechart` | pstack (`statechart`) | Only the presentation rules adopted (state names, edge limit, regions, markings), TLA+/Lean tooling left out, reduced to Mermaid |
+| `reframe` | pstack (`reframe`), own `in-your-own-words` | Extended with a restatement in own words and an expert prompt |
+| `agents/structure-reviewer.md` | thermos (`thermo-nuclear-code-quality-review`) | Shortened |
+| `handoff`, `reflect`, `work/playbooks/prototype.md`, rules in `work` | pstack (playbooks, `reflect`), dyl-stack (`dyl-mode`) | Shortened |
+| `docs/CLAUDE.md` | pstack (principles, `poteto-mode`, `no-prose`, `correct`), own global `CLAUDE.md` | Shortened to judgment calls |
+| `audit` (`gate.md`, verifier step, history, coverage, error paths in `checklist.md`) | Claude-BugHunter (`triage-validation`, `regression-hunting`, `hunt-exceptional-conditions`, coverage ledger) | Ideas newly worded, transferred from security findings to code audit findings |
+| `skills/pr` | mattpocock/skills (`pr`), whose choice of representation comes from `show-me` by Dex Horthy (Humanlayer); pstack (`make-pr-easy-to-review`) | Merged, shortened, conflict check and approval rules added |
+| `work/playbooks/bugfix.md`, additions in `agents/verifier.md`, `audit`, `to-spec`, `to-concept`, `grill-me`, `reflect/writing.md`, expand–contract | mattpocock/skills (`diagnosing-bugs`, `code-review`, `improve-codebase-architecture`, `codebase-design`, `to-spec`, `to-tickets`, `wayfinder`, `domain-modeling`, `implement-spec`, `writing-for-agents`) | Individual ideas, newly worded |
+| Additions in `verify-setup` (with `feature-example.md`), `work/playbooks/performance.md` | pstack (`create-verification-skill`, `maintain-verification-skill`, `benchmark-checklist`) | Shortened |
+| `skills/orchestrate` | mattpocock/skills (`implement-spec`, `chief-of-staff`), pstack (`swarm`, `autopilot-full`, `poteto-mode`) | Individual ideas, newly worded, one branch and worktree, at most three in parallel |
+| Rule-by-rule migration in `guard` | cloudflare/oxlint-config (`migrate-oxlint-config`, Apache-2.0) | Only the approach, newly worded |
 
 ## pstack
 
@@ -147,4 +147,4 @@ SOFTWARE.
 
 ## Claude-BugHunter
 
-Code: MIT License, Copyright (c) 2026 Sachin Sharma. Inhalte (Skill-Texte): Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. Quelle: https://github.com/elementalsouls/Claude-BugHunter. Änderungen: siehe Tabelle oben; nichts wörtlich übernommen, Konzepte angepasst.
+Code: MIT License, Copyright (c) 2026 Sachin Sharma. Content (skill texts): Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. Source: https://github.com/elementalsouls/Claude-BugHunter. Changes: see the table above; nothing adopted verbatim, concepts adapted.

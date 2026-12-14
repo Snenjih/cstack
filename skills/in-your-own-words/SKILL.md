@@ -1,7 +1,7 @@
 ---
 name: in-your-own-words
-description: Gibt Ziel und Problem in eigenen Worten wieder, um Abdriften zu erkennen.
+description: Restates goal and problem in its own words to detect drift.
 disable-model-invocation: true
 ---
 
-Gib in eigenen Worten wieder, was du für mein Ziel und das zu lösende Problem hältst. Nenne auch, wo deine bisherige Arbeit davon abweicht und was du nur annimmst. Ändere nichts und warte auf meine Antwort.
+State in your own words what you take my goal and the problem to be solved to be. Also name where your work so far deviates from it and what you are only assuming. Change nothing and wait for my answer.

@@ -1,82 +1,82 @@
 ---
 name: orchestrate
-description: Arbeitet eine Spec, Tasks oder eine Aufgabe als Orchestrator ab, mit Subagents sequenziell oder in parallelen Wellen.
+description: Works through a spec, tasks or a job as orchestrator, with subagents sequentially or in parallel waves.
 disable-model-invocation: true
-argument-hint: <Spec, Task, Phase oder Aufgabe>
+argument-hint: <spec, task, phase or job>
 ---
 
 # Orchestrate
 
-Auftrag: $ARGUMENTS
+Job: $ARGUMENTS
 
-Du planst, delegierst, prüfst und entscheidest. Ziel ist der ganze Auftrag mit möglichst wenig Tokens und Wartezeit. Ausdrückliche Vorgaben des Nutzers gehen den Regeln hier vor.
+You plan, delegate, check and decide. The goal is the whole job with as few tokens and as little waiting time as possible. Explicit instructions from the user take precedence over the rules here.
 
-Es gelten `../work/SKILL.md` Abschnitte 0, 1 (Intent bestätigen), "Entscheidungsprotokoll" und "Regeln gegen Abkürzungen" sowie `../principle-guard-the-context-window/SKILL.md`.
+`../work/SKILL.md` sections 0, 1 (Confirm intent), "Decision log" and "Rules against shortcuts" apply, as does `../principle-guard-the-context-window/SKILL.md`.
 
-## Grenzen
+## Limits
 
-- Commits ohne Rückfrage.
-- Push und PR nur auf Befehl oder Freigabe.
-- Du bleibst auf dem vorhandenen Branch und im vorhandenen Worktree. Branch-Wechsel und Worktrees nur auf Befehl, das gilt auch für Agents.
-- Bei Unumkehrbarem anhalten und fragen.
+- Commits without asking.
+- Push and PR only on command or approval.
+- You stay on the existing branch and in the existing worktree. Branch switches and worktrees only on command, this also applies to agents.
+- Stop and ask for anything irreversible.
 
-## 1. Planen
+## 1. Plan
 
-Zerlege den Auftrag in Einheiten: Arbeitspakete der Spec, Tasks der Roadmap oder eigene durchgehend prüfbare Stücke. Je Einheit: Voraussetzungen, Schreibbereich, Prüfung. Erledigtes (Häkchen, Roadmap, `git log`) wird nicht neu gebaut.
+Break the job into units: work packages of the spec, tasks of the roadmap or your own pieces that are verifiable end to end. Per unit: preconditions, write scope, check. What is already done (checkmarks, roadmap, `git log`) is not built again.
 
-Notiere vorab nicht committete Änderungen (`git status`). Sie gehören dem Nutzer und kommen in keinen Commit.
+Note uncommitted changes beforehand (`git status`). They belong to the user and go into no commit.
 
-**Tests.** Stell fest, was die Checks des Projekts kosten (Doku, CI-Konfiguration, ein gemessener Lauf), und lege fest, wer was wann ausführt:
-- Schnelle Suite: jeder Agent führt sie für seine Einheit aus.
-- Langsame Suite: Agents führen nur die gezielten Tests ihrer Einheit aus. Die volle Suite startest du selbst, im Hintergrund, an wenigen sinnvollen Punkten und immer am Ende.
-- Während eine Welle läuft, startet niemand etwas, das den halbfertigen Stand der anderen mitprüft.
+**Tests.** Find out what the project's checks cost (docs, CI configuration, one measured run), and settle who runs what when:
+- Fast suite: every agent runs it for its unit.
+- Slow suite: agents run only the targeted tests of their unit. You start the full suite yourself, in the background, at a few sensible points and always at the end.
+- While a wave is running, nobody starts anything that also checks the half-finished state of the others.
 
-Bilde die Wellen nach Abschnitt 2 und zeig den Plan als kurze Tabelle, bevor der erste Agent startet: Welle, Einheiten, wer testet was, bei einzeln laufenden Einheiten der Grund.
+Form the waves according to section 2 and show the plan as a short table before the first agent starts: wave, units, who tests what, for units running alone the reason.
 
-## 2. Wellen bilden
+## 2. Form waves
 
-Der Aufruf dieses Skills ist die ausdrückliche Erlaubnis zur Parallelität nach diesen Regeln. Er ersetzt eine allgemeine Vorliebe für sequenzielle Subagents, etwa aus einer `CLAUDE.md`. Nur eine Vorgabe im Auftrag oder im Gespräch schränkt sie ein.
+Invoking this skill is the explicit permission for parallelism under these rules. It replaces a general preference for sequential subagents, for example from a `CLAUDE.md`. Only an instruction in the job or in the conversation restricts it.
 
-Prüfe selbst, welche startbereiten Einheiten sich nicht in die Quere kommen. Sie laufen gemeinsam in einer Welle, höchstens **3**, wenn alles zutrifft:
-- keine hängt von einer anderen ab
-- die Schreibbereiche sind getrennt, auch bei geteilten Typen, Registries, Konfiguration, Lockfiles und Übersetzungen
-- sie teilen keine Laufzeit-Ressource: Port, Datenbank, Build-Ordner, Dev-Server, Simulator
-- keine braucht einen Befehl, der das ganze Projekt umschreibt (Formatter, Codegen, Paketinstallation)
+Check yourself which ready units do not get in each other's way. They run together in one wave, at most **3**, if all of this holds:
+- none depends on another
+- the write scopes are separate, also for shared types, registries, configuration, lockfiles and translations
+- they share no runtime resource: port, database, build folder, dev server, simulator
+- none needs a command that rewrites the whole project (formatter, codegen, package installation)
 
-Gemeinsame Buchführungsdateien (Spec, Roadmap, Protokoll) zählen nicht als geteilter Schreibbereich. Ein "Commit je Paket" in Spec oder Phase verhindert Parallelität nicht, wer committet, regelt Abschnitt 3.
+Shared bookkeeping files (spec, roadmap, log) do not count as a shared write scope. A "commit per package" in spec or phase does not prevent parallelism, who commits is settled by section 3.
 
-Im Zweifel sequenziell. Die Agents einer Welle startest du in einer einzigen Nachricht. Die nächste Welle startet erst, wenn die laufende geprüft und committet ist.
+When in doubt, sequential. You start the agents of one wave in a single message. The next wave only starts once the running one has been checked and committed.
 
-## 3. Delegieren
+## 3. Delegate
 
-Absolute Kleinigkeiten in wenigen Dateien machst du selbst. Jede richtige Arbeit bekommt einen frischen Agent, auch Korrekturen und Fehlersuche.
+You do absolute trifles in a few files yourself. Every real piece of work gets a fresh agent, also corrections and troubleshooting.
 
-Der Auftrag steht für sich und zeigt auf Material, statt es nachzuerzählen:
+The task stands on its own and points to material instead of retelling it:
 
-- Spec- oder Task-Pfad, Einheit-ID, relevante Commits
-- Absolute Pfade zu `../work/SKILL.md` ("Regeln gegen Abkürzungen") und zum passenden Playbook, mit der Anweisung, sie zuerst zu lesen
-- Schreibbereich; was parallel läuft und tabu ist
-- Welche Prüfungen er ausführt und welche nicht
-- Die Grenzen von oben
-- **Buchführung:** Er pflegt für seine Einheit selbst Häkchen, Roadmap-Status, Abschlussbeleg und Protokollzeile. In gemeinsamen Dateien ändert er per Edit nur seine eigenen Zeilen und überschreibt nie die ganze Datei.
-- **Commit, sequenziell:** Er committet seine Einheit selbst, nach grünen Prüfungen, im Format der Spec oder Phase.
-- **Commit, parallel:** Er committet und staged nichts.
-- Rückgabe: `PASS`, `ISSUES` oder `BLOCKED`, geänderte Dateien, Commit, Befehle mit Ergebnis, Annahmen. Kurz.
+- Spec or task path, unit ID, relevant commits
+- Absolute paths to `../work/SKILL.md` ("Rules against shortcuts") and to the fitting playbook, with the instruction to read them first
+- Write scope; what runs in parallel and is off limits
+- Which checks it runs and which not
+- The limits from above
+- **Bookkeeping:** For its unit, it maintains checkmarks, roadmap status, completion evidence and log line itself. In shared files it changes only its own lines via Edit and never overwrites the whole file.
+- **Commit, sequential:** It commits its unit itself, after green checks, in the format of the spec or phase.
+- **Commit, parallel:** It commits and stages nothing.
+- Return: `PASS`, `ISSUES` or `BLOCKED`, changed files, commit, commands with result, assumptions. Short.
 
-## 4. Welle prüfen
+## 4. Check the wave
 
-Warte auf alle Agents der Welle.
+Wait for all agents of the wave.
 
-1. Vergleiche die Rückgaben mit `git status`, `git log` und dem Diff: Schreibbereich eingehalten, keine Abkürzungen, Buchführung vorhanden.
-2. Führe die Prüfungen aus, die laut Plan bei dir liegen. Was ein Agent schon belegt hat, wiederholst du nur nach parallelen Wellen oder bei Zweifeln.
-3. Nach parallelen Wellen: committe je Einheit mit ausdrücklichen Pfaden, gemeinsame Buchführungsdateien zuletzt.
-4. Schlägt etwas fehl, geht es an einen frischen Agent mit dem ursprünglichen Auftrag und dem Befund. Setz den Status der Einheit zurück. Nach zwei Fehlschlägen derselben Einheit anhalten.
+1. Compare the returns with `git status`, `git log` and the diff: write scope respected, no shortcuts, bookkeeping present.
+2. Run the checks that the plan assigns to you. What an agent has already proven, you only repeat after parallel waves or in case of doubt.
+3. After parallel waves: commit per unit with explicit paths, shared bookkeeping files last.
+4. If something fails, it goes to a fresh agent with the original task and the finding. Reset the status of the unit. Stop after two failures of the same unit.
 
-Keine Review- oder Verifier-Agents je Einheit. Ausnahme: Spätere Einheiten bauen auf einer riskanten auf (Datenformat, Migration, Sicherheit). Dann trägt der Agent den Status erst nach dem Review ein.
+No review or verifier agents per unit. Exception: later units build on a risky one (data format, migration, security). Then the agent only records the status after the review.
 
-## 5. Abnahme
+## 5. Acceptance
 
-1. Volle Checks auf dem Endstand.
-2. Einmal `cstack:verifier` über den gesamten Diff mit den Fertig-Kriterien, bei spürbaren Strukturänderungen parallel `cstack:structure-reviewer`.
-3. Funde gebündelt an einen Agent, danach nur die betroffenen Punkte nachprüfen. Nach zwei FAIL in Folge anhalten.
-4. Berichte pro Kriterium: **bewiesen**, **nicht erfüllt** oder **nicht prüfbar**, dazu Commits, Annahmen und Offenes. Bei Specs endet der Bericht mit deren letzter Zeile.
+1. Full checks on the final state.
+2. `cstack:verifier` once over the entire diff with the done criteria, for noticeable structural changes `cstack:structure-reviewer` in parallel.
+3. Findings bundled to one agent, afterwards re-check only the affected points. Stop after two FAILs in a row.
+4. Report per criterion: **proven**, **not met** or **not verifiable**, plus commits, assumptions and open points. For specs the report ends with their last line.

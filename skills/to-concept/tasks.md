@@ -1,34 +1,34 @@
-# Phasen und Tasks
+# Phases and tasks
 
-Nur auf ausdrücklichen Wunsch. Offene Entscheidungen, die einen Task betreffen, zuerst klären.
+Only on explicit request. First clarify open decisions that affect a task.
 
-## Schnitt freigeben
+## Approve the split
 
-Bevor Dateien entstehen: zeig je Task Titel, Voraussetzungen und was danach funktioniert. Frag, ob Größe und Abhängigkeiten stimmen, und warte auf ein OK.
+Before files are created: show per task title, preconditions and what works afterwards. Ask whether size and dependencies are right, and wait for an OK.
 
-Refactoring, das die eigentliche Änderung leicht macht, kommt als eigener Task zuerst. Eine breite mechanische Änderung (Umbenennung, geteilter Typ), die nicht in durchgehende Stücke passt, wird Expand–Contract: ein Task stellt das Neue daneben, je ein Task zieht eine Gruppe von Aufrufern um, der letzte löscht das Alte und setzt alle vorigen voraus.
+Refactoring that makes the actual change easy comes first as its own task. A broad mechanical change (renaming, shared type) that does not fit into end-to-end pieces becomes expand–contract: one task puts the new next to the old, one task each moves a group of callers over, the last one deletes the old and requires all previous ones.
 
-Ordner `docs/tasks/phase-<N>-<slug>/`, ein Task je Datei `T<N><nn>-<slug>.md`, ein Task je Session. Detailliert nur die nächste Phase ausarbeiten, spätere grob lassen.
+Folder `docs/tasks/phase-<N>-<slug>/`, one task per file `T<N><nn>-<slug>.md`, one task per session. Work out only the next phase in detail, leave later ones rough.
 
-## Phasen-README
-`# Phase N: Titel`, Ziel, Link zum Konzept, Voraussetzungen, Taskliste, Arbeitsweise (Branch, ein Commit je Task, Stopp-Regeln), Abnahme.
+## Phase README
+`# Phase N: Title`, goal, link to the concept, preconditions, task list, way of working (branch, one commit per task, stop rules), acceptance.
 
 ## Task
-1. `# T<N><nn>: Titel` und eine Zeile Zusammenfassung
-2. Phase und Bezug (Konzeptabschnitte, Entscheidungs-IDs, Vorgänger)
-3. Kontext: geprüfte Fakten mit Commit-Stand; Symbolnamen statt Zeilennummern
-4. Ziel: nummerierte Endzustände
-5. Abhängigkeiten
-6. Schreibbereich, mit "Nicht:"-Liste
-7. Umsetzung in Schritten
-8. Tests und Absicherung
-9. Nicht-Ziele, Zu beachten
-10. Stopp-Bedingungen
-11. Akzeptanzkriterien als Häkchen, jedes mit Prüfung
-12. Aufwand und Risiko
-13. Abschlussbeleg (nach Umsetzung): Datum, Befehle mit Ergebnis, geänderte Dateien
+1. `# T<N><nn>: Title` and one line of summary
+2. Phase and reference (concept sections, decision IDs, predecessors)
+3. Context: verified facts with commit state; symbol names instead of line numbers
+4. Goal: numbered end states
+5. Dependencies
+6. Write scope, with a "Not:" list
+7. Implementation in steps
+8. Tests and safeguards
+9. Non-goals, things to watch
+10. Stop conditions
+11. Acceptance criteria as checkboxes, each with a check
+12. Effort and risk
+13. Completion evidence (after implementation): date, commands with result, changed files
 
-Jeder Task endet lauffähig. Schneide durchgehende Stücke, nicht Schichten.
+Every task ends in a runnable state. Cut end-to-end pieces, not layers.
 
-## Fortschritt
-Eine Tabelle in `docs/tasks/ROADMAP.md`: ID, Beschreibung, Voraussetzung, Status (☐ offen, 🔄 in Arbeit, ✅ fertig, ⊘ verworfen mit Grund). Nur dort steht der Status. "Mach weiter" heißt: nächsten offenen Task mit erfüllten Voraussetzungen nehmen und mit `../work/SKILL.md` umsetzen. Mehrere Tasks oder eine Phase am Stück: `/cstack:orchestrate`.
+## Progress
+One table in `docs/tasks/ROADMAP.md`: ID, description, precondition, status (☐ open, 🔄 in progress, ✅ done, ⊘ discarded with reason). The status lives only there. "Keep going" means: take the next open task with fulfilled preconditions and implement it with `../work/SKILL.md`. Several tasks or a phase in one go: `/cstack:orchestrate`.

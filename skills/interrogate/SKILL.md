@@ -1,13 +1,13 @@
 ---
 name: interrogate
-description: Gegenprüfung: Agents versuchen eine Änderung zu brechen, nur per Ausführung bewiesene Fehler zählen.
+description: "Adversarial check: agents try to break a change, only errors proven by execution count."
 disable-model-invocation: true
 ---
 
-Umfang: $ARGUMENTS (ohne Angabe: Diff gegen den Basisbranch inklusive Arbeitsverzeichnis)
+Scope: $ARGUMENTS (if none is given: diff against the base branch including the working directory)
 
-1. Formuliere die Absicht der Änderung in eigenen Worten. Ist sie unklar, frag.
-2. Starte 2 bis 3 Agents mit verschiedenen Modellen. Jeder arbeitet in einer eigenen Kopie, die auch die nicht committeten Änderungen enthält. Auftrag: "Brich diese Änderung. Belege jeden Fund durch einen Lauf gegen den echten Code (Test, Skript, Befehl). Nenne Befehl, Ausgabe und erwartete Ausgabe. Stil und hypothetische Risiken weglassen. Kein Fund ist ein gültiges Ergebnis."
-3. Führe jeden Befehl selbst erneut aus. Behalte nur, was fehlschlägt und die Absicht verletzt. Fasse gleiche Ursachen zusammen.
+1. Phrase the intent of the change in your own words. If it is unclear, ask.
+2. Start 2 to 3 agents with different models. Each works in its own copy, which also contains the uncommitted changes. Task: "Break this change. Back every finding with a run against the real code (test, script, command). Name command, output and expected output. Leave out style and hypothetical risks. No finding is a valid result."
+3. Run every command again yourself. Keep only what fails and violates the intent. Merge identical causes.
 
-Berichte Absicht, bewiesene Funde und Anzahl verworfener. Nichts reparieren.
+Report intent, proven findings and number of discarded ones. Repair nothing.

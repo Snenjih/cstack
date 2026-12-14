@@ -1,52 +1,52 @@
 ---
 name: principles
-description: Siebzehn benannte Regeln für Architektur, Fehlersuche, Ausführung und Codequalität. Nutzen beim Entwerfen, Refactoren, Reviewen und wenn der Nutzer ein Prinzip beim Namen nennt.
+description: Seventeen named rules for architecture, debugging, execution and code quality. Use when designing, refactoring, reviewing and when the user calls a principle by name.
 ---
 
-# Prinzipien
+# Principles
 
-Wende an, was zur Situation passt. Nenne im Bericht ein Prinzip nur, wenn es eine Entscheidung geändert hat, und sag welche.
+Apply what fits the situation. Name a principle in the report only if it changed a decision, and say which one.
 
-## Architektur
+## Architecture
 
-**Foundational Thinking** (vor neuer Logik). Zuerst die Datenform: Kerntypen und Zugriffswege. Frag bei geteiltem State, was passiert, wenn ein anderer ihn gleichzeitig ändert.
+**Foundational Thinking** (before new logic). Data shape first: core types and access paths. For shared state, ask what happens when someone else changes it at the same time.
 
-**Model the Domain** (viele Verzweigungen oder Flags). State Machine, getyptes Modell oder Registry statt verstreuter Bedingungen. Warnzeichen: noch ein `if`-Zweig, ein zweiter Boolean, der synchron bleiben muss. Keine Abstraktion, die keine Zweige oder ungültigen Zustände entfernt.
+**Model the Domain** (many branches or flags). State machine, typed model or registry instead of scattered conditions. Warning signs: yet another `if` branch, a second boolean that has to stay in sync. No abstraction that removes no branches or invalid states.
 
-**Redesign from First Principles** (neue Anforderung in altem Design). Nicht anbauen. Entwirf, als wäre sie von Anfang an da gewesen, und liefere in Schritten.
+**Redesign from First Principles** (new requirement in an old design). Do not bolt it on. Design as if it had been there from the start, and deliver in steps.
 
-**Make Operations Idempotent** (Befehle, Migrationen, Schleifen mit Abbrüchen und Retries). Jeden Schritt aus dem vorhandenen Zustand ableiten, nicht aus dem, was der letzte Lauf vorhatte: Zustand lesen, mit dem Ziel vergleichen, nur die Differenz anwenden. Reste (Locks, Temp-Dateien, halb Geschriebenes) müssen als veraltet erkennbar sein; erst in einen Temp-Pfad schreiben, dann umbenennen. Test: Was passiert bei zwei Läufen, und wenn der letzte an jeder Stelle abbrach?
+**Make Operations Idempotent** (commands, migrations, loops with aborts and retries). Derive every step from the existing state, not from what the last run intended: read the state, compare with the target, apply only the difference. Leftovers (locks, temp files, half-written things) must be recognizable as stale; write to a temp path first, then rename. Test: what happens with two runs, and if the last one aborted at any given point?
 
-**Separate Before Serializing Shared State** (mehrere Akteure schreiben dieselbe Datei, denselben Branch oder Key). Zuerst das Teilen beseitigen: jeder Akteur bekommt eine eigene Datei, einen eigenen Key oder Branch, zusammengeführt wird erst beim Lesen. Nur bei echter Invariante strukturell serialisieren (Lockfile, ein Schreiber, sequenzielle Phasen). Anweisungen sind keine Nebenläufigkeitskontrolle.
+**Separate Before Serializing Shared State** (several actors write the same file, the same branch or key). Eliminate the sharing first: every actor gets its own file, its own key or branch, merging happens only on read. Only with a real invariant serialize structurally (lockfile, one writer, sequential phases). Instructions are not concurrency control.
 
-**Boundary Discipline** (Validierung, Fehlerbehandlung, Adapter). An Systemgrenzen prüfen und parsen, innen den Typen vertrauen. Logik in reine Funktionen, Framework-Schicht dünn.
+**Boundary Discipline** (validation, error handling, adapters). Check and parse at system boundaries, trust the types inside. Logic into pure functions, thin framework layer.
 
-**Type System Discipline** (Typen und Signaturen). Ungültige Zustände nicht darstellbar machen, verschiedene Bedeutungen bekommen verschiedene Typen, Typen aus der maßgeblichen Quelle ableiten.
+**Type System Discipline** (types and signatures). Make invalid states unrepresentable, different meanings get different types, derive types from the authoritative source.
 
-## Fehlersuche
+## Debugging
 
-**Fix Root Causes** (Debugging). Reproduziere zuerst, frag so lange nach dem Warum, bis die Antwort eine falsche Entscheidung im Code ist. Frag, ob der auslösende Zustand legitim ist: Dann behandle ihn dort, wo der Code brach. Dürfte er nie entstehen, versteckt ein Check das Fehlverhalten, also finde, was ihn erzeugt. Guards, Retries, verschluckte Fehler und geklemmte Werte sind die üblichen Verstecke. Fixe das Muster, nicht die Instanz: such jede Stelle mit demselben Fehler.
+**Fix Root Causes** (debugging). Reproduce first, keep asking why until the answer is a wrong decision in the code. Ask whether the triggering state is legitimate: then handle it where the code broke. If it should never arise, a check hides the misbehavior, so find what produces it. Guards, retries, swallowed errors and clamped values are the usual hiding places. Fix the pattern, not the instance: look for every spot with the same error.
 
-## Gegen Fehlerketten
+## Against error chains
 
-**Attack the Premise** (zwei Fixes mit derselben Annahme sind gescheitert). Schreib die Annahme auf und teste sie direkt, bevor du den nächsten Fix baust.
+**Attack the Premise** (two fixes with the same assumption have failed). Write down the assumption and test it directly before you build the next fix.
 
-**Subtract Before You Add** (Erweitern, Umbauen). Erst toten Code und unnötige Schichten entfernen, dann bauen.
+**Subtract Before You Add** (extending, restructuring). First remove dead code and unnecessary layers, then build.
 
-**Migrate Callers Then Delete** (neue interne API). Alle Aufrufer umstellen und die alte im selben Zug löschen. Gilt nicht, wenn Externe von ihr abhängen.
+**Migrate Callers Then Delete** (new internal API). Switch all callers over and delete the old one in the same pass. Does not apply if external parties depend on it.
 
-## Ausführung
+## Execution
 
-**Laziness Protocol** (Diff-Größe, Abstraktionen, Schichten). Kleinste Änderung, die das Problem löst. Eine Entscheidung an eine Quelle der Wahrheit legen und als einfaches Flag weitergeben, nicht an mehreren Stellen wiederholen. Weniger Zeilen schlagen "elegante" Vorlage.
+**Laziness Protocol** (diff size, abstractions, layers). The smallest change that solves the problem. Put a decision in one source of truth and pass it on as a simple flag, do not repeat it in several places. Fewer lines beat an "elegant" template.
 
-**Sequence Verifiable Units** (mehrstufige Arbeit, Serien ähnlicher Änderungen, Commit-Reihenfolge). Kleine Einheiten, jede endet in einem prüfbaren Zustand: bekannter guter Stand, eine Änderung, Prüfung, weiter. Auch wenn ein Tool die Änderungen macht. Liefere in der Reihenfolge, die die Arbeit beweist: erst der fehlschlagende Test, dann der Fix; erst das Löschen, dann der Umbau.
+**Sequence Verifiable Units** (multi-step work, series of similar changes, commit order). Small units, each ending in a verifiable state: known good state, one change, check, continue. Also when a tool makes the changes. Deliver in the order that proves the work: first the failing test, then the fix; first the deletion, then the restructuring.
 
-**Prove It Works** (vor "fertig"). Am echten Artefakt prüfen: Feature ausführen, den tatsächlichen Wert lesen, den Diff ansehen. Stellvertreter (Dateizeiten, Selbstauskunft, Cache, "kompiliert") zählen nicht. Schlägt eine Prüfung fehl, verdächtige zuerst die Messmethode. Skripte die Prüfung, wenn möglich.
+**Prove It Works** (before "done"). Check on the real artifact: run the feature, read the actual value, look at the diff. Proxies (file times, self-report, cache, "compiles") do not count. If a check fails, suspect the measuring method first. Script the check if possible.
 
-**Explain the Number** (vor einer Messung und bevor du eine Zahl glaubst, berichtest oder darauf handelst). Lege die Entscheidung vor dem Lauf fest und das Ergebnis, das sie ändern würde. Frag "warum nicht doppelt so schnell?" und benenne den Engpass aus Profil oder Zählern. Schließ aus, dass etwas anderes gemessen wurde (Fehler, übersprungene oder gecachte Arbeit, nie gelaufener Code, Rauschen). Führ Laufzahl, Streuung und Engpass mit der Zahl.
+**Explain the Number** (before a measurement and before you believe, report or act on a number). Settle before the run what decision depends on it and which result would change it. Ask "why not twice as fast?" and name the bottleneck from a profile or counters. Rule out that something else was measured (errors, skipped or cached work, code that never ran, noise). Carry run count, spread and bottleneck along with the number.
 
-## Qualität
+## Quality
 
-**Minimize Reader Load** (schwer nachvollziehbarer Code). Schichten, die nur durchreichen, auflösen. State so lokal wie möglich, ableiten statt synchronisieren.
+**Minimize Reader Load** (code that is hard to follow). Dissolve layers that only pass through. State as local as possible, derive instead of synchronizing.
 
-**Test Behavior, Not Implementation** (Tests). Der Test scheitert, wenn das Verhalten bricht, und besteht, wenn sich nur das Innere ändert. Erwartete Werte kommen aus der Anforderung, nicht aus dem getesteten Code.
+**Test Behavior, Not Implementation** (tests). The test fails when the behavior breaks and passes when only the internals change. Expected values come from the requirement, not from the code under test.

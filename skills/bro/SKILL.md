@@ -1,7 +1,7 @@
 ---
 name: bro
-description: Sagt die letzte Nachricht nochmal in einfacher Sprache, ohne Jargon.
+description: Says the last message again in plain language, without jargon.
 disable-model-invocation: true
 ---
 
-Sag deine letzte Nachricht nochmal. Kein Jargon, kürzer und einfacher, so wie ein Mensch mit einem anderen redet.
+Say your last message again. No jargon, shorter and simpler, the way one person talks to another.

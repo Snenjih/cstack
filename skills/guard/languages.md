@@ -1,32 +1,32 @@
-# Regeln pro Sprache
+# Rules per language
 
-Ausgangspunkt, kein Zwang. Prüfe Optionen gegen die installierte Version. Tauri braucht die Abschnitte Rust und TypeScript.
+A starting point, not a mandate. Check options against the installed version. Tauri needs the Rust and TypeScript sections.
 
-## TypeScript / Web
-- `tsc --noEmit` mit `strict`
-- ESLint mit `--max-warnings 0`: `@typescript-eslint/no-explicit-any`, `@typescript-eslint/ban-ts-comment`, `linterOptions.noInlineConfig: true`
-- Projekte mit Biome behalten Biome
+## TypeScript / web
+- `tsc --noEmit` with `strict`
+- ESLint with `--max-warnings 0`: `@typescript-eslint/no-explicit-any`, `@typescript-eslint/ban-ts-comment`, `linterOptions.noInlineConfig: true`
+- Projects with Biome keep Biome
 
 ## Rust
 - `cargo fmt --check`
 - `cargo clippy --all-targets -- -D warnings`
-- Unter `[lints.clippy]`: `unwrap_used`, `todo`, `dbg_macro`, `allow_attributes`, `allow_attributes_without_reason`
+- Under `[lints.clippy]`: `unwrap_used`, `todo`, `dbg_macro`, `allow_attributes`, `allow_attributes_without_reason`
 
 ## Python
 - `ruff check --ignore-noqa`, `ruff format --check`
-- Regelgruppen mindestens `E`, `F`, `B`, `BLE`, `S`, `ERA`
-- Typprüfung mit dem vorhandenen Werkzeug, sonst `pyright` oder `mypy --strict`
+- Rule groups at least `E`, `F`, `B`, `BLE`, `S`, `ERA`
+- Type checking with the existing tool, otherwise `pyright` or `mypy --strict`
 
 ## Swift
-- `swiftlint --strict` mit `force_unwrapping`, `force_cast`, `force_try`, `blanket_disable_command`
-- Swift-Builds für Apple-Plattformen laufen nicht auf Linux: im Check nur, was lokal läuft, Rest in die CI
+- `swiftlint --strict` with `force_unwrapping`, `force_cast`, `force_try`, `blanket_disable_command`
+- Swift builds for Apple platforms do not run on Linux: in the check only what runs locally, the rest in CI
 
 ## Java
-- Compiler mit `-Xlint:all -Werror`, dazu Error Prone
-- Über das vorhandene Maven- oder Gradle-Setup
+- Compiler with `-Xlint:all -Werror`, plus Error Prone
+- Through the existing Maven or Gradle setup
 
-## Architekturgrenzen
-Wird eine Schichtung verletzt, erzwinge sie: `eslint-plugin-boundaries` oder `dependency-cruiser`, `import-linter` (Python), Crate-Grenzen (Rust), ArchUnit (Java).
+## Architecture boundaries
+If a layering gets violated, enforce it: `eslint-plugin-boundaries` or `dependency-cruiser`, `import-linter` (Python), crate boundaries (Rust), ArchUnit (Java).
 
-## Kommentare
-Die üblichen Linter können nicht alle Code-Kommentare verbieten. Dafür gibt es `comments.py`; was es nicht sieht, prüft der Agent `cstack:verifier`.
+## Comments
+The usual linters cannot forbid all code comments. `comments.py` exists for that; what it does not see is checked by the agent `cstack:verifier`.

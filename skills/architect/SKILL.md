@@ -1,15 +1,15 @@
 ---
 name: architect
-description: Entwirft Typen, Signaturen und Modulgrenzen, bevor Code entsteht.
+description: Designs types, signatures and module boundaries before code is written.
 disable-model-invocation: true
 ---
 
-Aufgabe: $ARGUMENTS
+Task: $ARGUMENTS
 
-1. Verfolge jedes System, das die Änderung berührt.
-2. Skizziere zwei wirklich verschiedene Entwürfe (Datenform, Signaturen, Modulgrenzen).
-3. Wähle den, bei dem jeder State einen Besitzer hat, jede Aufgabe einen Weg und Aufrufer am wenigsten wissen müssen.
-4. Wiederholen sich Workarounds, entwirf neu, als wäre die Anforderung von Anfang an da gewesen.
-5. Zeig beide, deine Wahl und die Gründe, und warte auf ein OK. Danach prüfe bei der Umsetzung, dass der Entwurf eingehalten wird.
+1. Trace every system the change touches.
+2. Sketch two genuinely different designs (data shape, signatures, module boundaries).
+3. Choose the one in which every state has one owner, every job has one path and callers need to know the least.
+4. If workarounds repeat, design anew as if the requirement had been there from the start.
+5. Show both, your choice and the reasons, and wait for an OK. Afterwards, check during implementation that the design is followed.
 
-Bei großen oder umstrittenen Entwürfen lies `../arena/SKILL.md` und folge ihm.
+For large or contested designs, read `../arena/SKILL.md` and follow it.

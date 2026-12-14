@@ -6,11 +6,11 @@ user-invocable: false
 
 # Guard the Context Window
 
-Ein überfüllter Kontext verschlechtert das Denken, erzeugt Verdichtungsfehler und stoppt den Fortschritt. Der Hauptthread hält Entscheidungen und Ergebnisse, keine Rohdaten.
+An overfull context degrades thinking, causes compaction errors and stops progress. The main thread holds decisions and results, not raw data.
 
-- **Bulk an Subagenten.** Große Logs, Traces, Transkripte, breite Suchen und Dateien, die du nur durchsuchst, liest ein Subagent. Er gibt das reduzierte Ergebnis zurück: Befund, Beleg (`datei:zeile`), offene Fragen.
-- **Auftrag eng fassen.** Nenne dem Subagenten Frage, Pfade und gewünschtes Rückgabeformat. Er soll Zusammenfassung liefern, nicht Rohausgabe.
-- **Phasen begrenzen.** Je Phase wenige Dateien und ein klarer Umfang. Passt die Phase nicht mehr in den Kontext, teile sie.
-- **Gezielt lesen.** Erst suchen, dann nur den benötigten Ausschnitt lesen. Nichts mehrfach lesen, was sich nicht geändert hat.
-- **Eigene Ausgaben kürzen.** Große Befehlsausgaben filtern (`head`, `grep`, Zähler), statt alles auszugeben.
-- **Verantwortung bleibt beim Hauptthread.** Prüfe die Ergebnisse der Subagenten, bevor du darauf aufbaust.
+- **Bulk to subagents.** Large logs, traces, transcripts, broad searches and files you only skim for something are read by a subagent. It returns the reduced result: finding, evidence (`file:line`), open questions.
+- **Scope the task tightly.** Give the subagent the question, paths and desired return format. It should deliver a summary, not raw output.
+- **Limit phases.** A few files and a clear scope per phase. If the phase no longer fits into the context, split it.
+- **Read selectively.** Search first, then read only the needed excerpt. Do not re-read anything that has not changed.
+- **Trim your own output.** Filter large command output (`head`, `grep`, counters) instead of printing everything.
+- **Responsibility stays with the main thread.** Check the subagents' results before you build on them.

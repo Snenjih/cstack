@@ -10,11 +10,11 @@ key=$(printf '%s' "$PWD" | sha256sum | cut -c1-16)
 warn() { printf '{"systemMessage":"cstack: %s"}\n' "$1"; exit 0; }
 
 if [ ! -f "$script" ]; then
-  grep -qsF "  $PWD/$script" "$trusted" && warn "freigegebenes .cstack/check.sh fehlt, nichts wurde geprüft"
+  grep -qsF "  $PWD/$script" "$trusted" && warn "approved .cstack/check.sh is missing, nothing was checked"
   exit 0
 fi
 grep -qsxF "$(sha256sum "$PWD/$script")" "$trusted" ||
-  warn ".cstack/check.sh ist nicht freigegeben oder wurde geändert, nichts wurde geprüft (/cstack:guard)"
+  warn ".cstack/check.sh is not approved or was changed, nothing was checked (/cstack:guard)"
 
 fingerprint() {
   {
@@ -36,11 +36,11 @@ fi
 
 if [ "$in_git" = true ] && grep -q '"stop_hook_active": *true' <<<"$input" &&
   [ "$before" = "$(cat "$state/$key.fail" 2>/dev/null)" ]; then
-  warn "Checks schlagen weiterhin fehl und es gab keine Änderung mehr"
+  warn "checks still fail and there was no further change"
 fi
 printf '%s' "$before" > "$state/$key.fail"
 {
-  echo "cstack: .cstack/check.sh ist fehlgeschlagen. Behebe die Ursache. Checks nicht abschwächen oder unterdrücken. Geht das nicht, erkläre dem Nutzer warum."
+  echo "cstack: .cstack/check.sh failed. Fix the cause. Do not weaken or suppress checks. If that is not possible, explain to the user why."
   tail -n 60 <<<"$output"
 } >&2
 exit 2

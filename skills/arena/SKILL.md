@@ -1,15 +1,15 @@
 ---
 name: arena
-description: Lässt mehrere Agents dieselbe Aufgabe lösen und führt das Beste zusammen.
+description: Has several agents solve the same task and merges the best.
 disable-model-invocation: true
 ---
 
-Aufgabe: $ARGUMENTS
+Task: $ARGUMENTS
 
-1. **Rahmen.** Benenne das gewünschte Ergebnis und 3 bis 6 bewertbare Kriterien. Die Kandidaten sehen nur die Aufgabe.
-2. **Kandidaten.** Starte 3 Agents gleichzeitig, mit verschiedenen Modellen (`opus`, `sonnet`, `fable`; nicht verfügbare weglassen und sagen). Jeder bekommt dieselbe Aufgabe, einen eigenen Ausgabeort (bei Code `isolation: "worktree"`) und liefert das Ergebnis samt verworfener Alternativen.
-3. **Auswahl.** Lies alle vollständig und bewerte je Kriterium. Basis ist, was sich am leichtesten erweitern lässt, ohne Invarianten zu brechen.
-4. **Pfropfen.** Übernimm einzelne gute Ideen der anderen von Hand. Laufen sie völlig auseinander, war die Aufgabe unklar: neu rahmen.
-5. **Beweisen.** Führe das Ergebnis aus.
+1. **Frame.** Name the desired result and 3 to 6 assessable criteria. The candidates see only the task.
+2. **Candidates.** Start 3 agents at the same time, with different models (`opus`, `sonnet`, `fable`; leave out unavailable ones and say so). Each gets the same task, its own output location (for code `isolation: "worktree"`) and delivers the result together with the rejected alternatives.
+3. **Selection.** Read all of them completely and assess per criterion. The base is the one that is easiest to extend without breaking invariants.
+4. **Grafting.** Take over individual good ideas from the others by hand. If they diverge completely, the task was unclear: reframe it.
+5. **Prove.** Run the result.
 
-Berichte Basis, Übernommenes, Verworfenes und Ausfälle.
+Report the base, what was taken over, what was rejected and failures.

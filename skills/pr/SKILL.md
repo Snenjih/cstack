@@ -1,72 +1,72 @@
 ---
 name: pr
-description: Erstellt Pull Requests, macht bestehende leicht prüfbar und prüft auf Merge-Konflikte. Nutzen bei "mach einen PR", "make this easy to review", "PR aufräumen", "Commits aufräumen", "Konflikte prüfen" oder wenn ein PR-Text geschrieben wird.
-argument-hint: <erstellen | überarbeiten | Konflikte prüfen> [PR-Nummer oder URL]
+description: Creates pull requests, makes existing ones easy to review and checks for merge conflicts. Use for "create a PR", "make this easy to review", "clean up the PR", "clean up commits", "check for conflicts" or when a PR text is written.
+argument-hint: <create | revise | check conflicts> [PR number or URL]
 ---
 
 # PR
 
-Auftrag: $ARGUMENTS
+Task: $ARGUMENTS
 
-## Auftrag und Freigabe
+## Task and approval
 
-| Auftrag | Ablauf |
+| Task | Flow |
 |---|---|
-| PR erstellen | Konflikte prüfen → Erstellen |
-| PR leicht prüfbar machen, Text oder Commits aufräumen | Konflikte prüfen → Überarbeiten |
-| Konflikte prüfen oder lösen | Konflikte prüfen |
-| nur einen PR-Text | `description.md`, sonst nichts |
+| Create a PR | Check conflicts → Create |
+| Make a PR easy to review, clean up text or commits | Check conflicts → Revise |
+| Check or resolve conflicts | Check conflicts |
+| only a PR text | `description.md`, nothing else |
 
-**Eine Anweisung des Nutzers ist die Freigabe** für die Schritte, die sie braucht, auch Commit, Push, `gh pr create` und `gh pr edit`. Frag dafür nicht noch einmal.
+**An instruction from the user is the approval** for the steps it needs, including commit, push, `gh pr create` and `gh pr edit`. Do not ask again for these.
 
-Nicht von der Anweisung gedeckt, außer sie nennt es: Historie umschreiben und Force-Push, Konflikte lösen, Kommentare am PR, mergen oder schließen.
+Not covered by the instruction unless it names them: rewriting history and force push, resolving conflicts, comments on the PR, merging or closing.
 
-**Ist unklar, was passieren soll**, oder fehlt die Anweisung: frag mit AskUserQuestion, bevor du etwas änderst. Hast du den Skill selbst geladen, ohne dass der Nutzer einen PR verlangt hat, schreibst du nur den Text.
+**If it is unclear what should happen**, or there is no instruction: ask with AskUserQuestion before you change anything. If you loaded the skill yourself without the user having asked for a PR, you only write the text.
 
-## Konflikte prüfen
+## Check conflicts
 
-Läuft immer zuerst und ändert nichts. Basis ist die des PRs, sonst der Standardbranch.
+Always runs first and changes nothing. The base is the PR's base, otherwise the default branch.
 
 ```bash
 gh pr view <PR> --json number,state,baseRefName,headRefName,mergeable,mergeStateStatus
-git fetch origin <basis>
-git merge-tree --write-tree --name-only <head> origin/<basis>
+git fetch origin <base>
+git merge-tree --write-tree --name-only <head> origin/<base>
 ```
 
-`<head>` ist `HEAD`, bei einem nicht ausgecheckten PR `FETCH_HEAD` nach `git fetch origin pull/<nr>/head`. Weicht der lokale Branch vom PR-Stand ab, sag das. Exit 0 heißt konfliktfrei, Exit 1 Konflikte (nach der ersten Zeile stehen die Dateien), alles andere ist ein Fehler und kein Ergebnis. Nicht committete Änderungen sieht die Prüfung nicht. Meldet GitHub `UNKNOWN`, rechnet es noch: erneut abfragen.
+`<head>` is `HEAD`, or for a PR that is not checked out `FETCH_HEAD` after `git fetch origin pull/<nr>/head`. If the local branch differs from the PR state, say so. Exit 0 means no conflicts, exit 1 means conflicts (the files follow after the first line), anything else is an error and not a result. The check does not see uncommitted changes. If GitHub reports `UNKNOWN`, it is still computing: query again.
 
-Ohne Konflikte: ein Satz, weiter. Mit Konflikten: nenne je Datei, was beide Seiten wollten (`git log -p` auf Basis und Branch), und lass den Nutzer wählen, sofern die Anweisung den Weg nicht schon nennt:
+No conflicts: one sentence, move on. With conflicts: for each file, name what both sides wanted (`git log -p` on base and branch), and let the user choose, unless the instruction already names the way:
 
-| Möglichkeit | Folge |
+| Option | Consequence |
 |---|---|
-| Rebase auf die Basis | lineare Historie, braucht Force-Push |
-| Basis in den Branch mergen | kein Force-Push, zusätzlicher Merge-Commit |
-| Erst weitermachen | Konflikte bleiben und stehen im PR-Text |
-| Nur Bericht | nichts wird geändert |
+| Rebase onto the base | linear history, needs force push |
+| Merge the base into the branch | no force push, additional merge commit |
+| Continue for now | conflicts remain and are stated in the PR text |
+| Report only | nothing is changed |
 
-Empfiehl eine mit Grund. Arbeiten andere auf dem Branch, ist das Mergen sicherer.
+Recommend one with a reason. If others work on the branch, merging is safer.
 
-**Lösen** (nur nach der Wahl, mit sauberem Arbeitsbaum): jede Stelle aus der Absicht beider Seiten auflösen, nie pauschal `--ours` oder `--theirs` (beim Rebase sind sie vertauscht). Lockfiles und Generiertes neu erzeugen. Danach die Checks des Projekts laufen lassen. Widersprechen sich die Absichten, ist das eine Frage an den Nutzer; bis dahin `--abort`. Nach einem Rebase pushen mit `git push --force-with-lease=<branch>:<alter-remote-sha> origin <branch>`.
+**Resolving** (only after the choice, with a clean working tree): resolve every spot from the intent of both sides, never blanket `--ours` or `--theirs` (during a rebase they are swapped). Regenerate lockfiles and generated files. Then run the project's checks. If the intents contradict each other, that is a question for the user; until then `--abort`. After a rebase, push with `git push --force-with-lease=<branch>:<old-remote-sha> origin <branch>`.
 
-## Erstellen
+## Create
 
-1. Gibt es für den Branch schon einen offenen PR, überarbeite ihn.
-2. Auf dem Standardbranch zuerst einen Branch anlegen. Committe, was zur Aufgabe gehört. Ist bei Änderungen unklar, ob sie dazugehören, frag. Keine Geheimnisse committen, keine Hooks umgehen.
-3. Diff gegen die Basis lesen. Fremde Änderungen und fehlende Tests nennen. Ist der PR zu groß, um ihn mit Hinweisen prüfbar zu machen, schlag eine Aufteilung vor.
-4. Checks laufen lassen und Belege sammeln.
-5. Text nach `description.md`, pushen, `gh pr create`. Entwurf nur auf Wunsch.
+1. If there is already an open PR for the branch, revise it.
+2. On the default branch, create a branch first. Commit what belongs to the task. If it is unclear whether changes belong to it, ask. Commit no secrets, bypass no hooks.
+3. Read the diff against the base. Name unrelated changes and missing tests. If the PR is too large to be made reviewable with notes, suggest a split.
+4. Run checks and collect evidence.
+5. Text according to `description.md`, push, `gh pr create`. Draft only on request.
 
-## Überarbeiten
+## Revise
 
-Ziel ist Prüfbarkeit **ohne Verhaltensänderung**.
+The goal is reviewability **without behavior change**.
 
-1. Commits, Diffgröße, geänderte Pfade, generierte Dateien, Beschreibung und offene Review-Kommentare ansehen.
-2. Hindernisse benennen: unruhige Commits, veralteter Text, fremde Änderungen, Mechanisches mit Logik vermischt, fehlende Tests, kein erkennbarer Einstieg.
-3. Text nach `description.md` neu schreiben und mit `gh pr edit` setzen. Bestehende Links, Issue-Bezüge und Angaben des Autors bleiben.
-4. Unruhige Commits: nach `history.md`, wenn die Anweisung Commits oder Historie nennt. Sonst schlag den Zuschnitt vor.
+1. Look at commits, diff size, changed paths, generated files, description and open review comments.
+2. Name the obstacles: noisy commits, outdated text, unrelated changes, mechanical mixed with logic, missing tests, no recognizable entry point.
+3. Rewrite the text according to `description.md` and set it with `gh pr edit`. Existing links, issue references and the author's statements stay.
+4. Noisy commits: follow `history.md` if the instruction names commits or history. Otherwise suggest the split.
 
-Was nur durch Codeänderungen zu beheben ist, meldest du. Verstecke nie eine Verhaltensänderung im Aufräumen.
+What can only be fixed by code changes, you report. Never hide a behavior change in the cleanup.
 
-## Abschluss
+## Wrap-up
 
-Link zum PR, was geändert wurde, Konfliktstand, was nicht geprüft werden konnte.
+Link to the PR, what was changed, conflict status, what could not be verified.

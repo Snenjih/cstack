@@ -1,20 +1,20 @@
 ---
 name: correct
-description: Macht wiederkehrende Agent-Fehler in diesem Repo strukturell unmöglich.
+description: Makes recurring agent mistakes in this repo structurally impossible.
 disable-model-invocation: true
 ---
 
-Hinweis: $ARGUMENTS
+Note: $ARGUMENTS
 
-Nimm an, jeder Mitwirkende ist ein Agent, der nur geöffnete Dateien sieht, das nächste Beispiel kopiert und den kürzesten Weg nimmt, der kompiliert.
+Assume every contributor is an agent that sees only opened files, copies the next example and takes the shortest way that compiles.
 
-1. Lies Commits, Reverts, Reviews, `CLAUDE.md` und Workaround-Kommentare. Gruppiere Fehler in Klassen. Eine Klasse zählt ab dem zweiten Vorkommen oder wenn der Nutzer sie nennt.
-2. Behebe jede auf der höchsten möglichen Stufe:
-   1. Architektur: ein Besitzer pro State, ein Weg pro Aufgabe, alte Wege löschen
-   2. Typen, sonst Lint oder CI-Check, dessen Fehlermeldung die richtige Alternative nennt
-   3. Verhaltenstest
-   4. Regel in `CLAUDE.md`, nur für Ermessensfragen
-3. Beweise, dass jeder neue Check an einem echten früheren Fehler scheitert. Lokale Checks gehören in `.cstack/check.sh` (neue Freigabe nötig, siehe `../guard/SKILL.md`).
-4. Führe in `CLAUDE.md` eine Tabelle: Regel und was sie erzwingt.
+1. Read commits, reverts, reviews, `CLAUDE.md` and workaround comments. Group mistakes into classes. A class counts from the second occurrence or when the user names it.
+2. Fix each at the highest possible level:
+   1. Architecture: one owner per state, one path per job, delete old paths
+   2. Types, otherwise lint or CI check whose error message names the right alternative
+   3. Behavior test
+   4. Rule in `CLAUDE.md`, only for judgment calls
+3. Prove that every new check fails on a real earlier mistake. Local checks belong in `.cstack/check.sh` (new approval needed, see `../guard/SKILL.md`).
+4. Keep a table in `CLAUDE.md`: rule and what enforces it.
 
-Berichte je Klasse Beleg, gewählte Stufe und warum keine höhere ging.
+Report per class the evidence, the chosen level and why no higher one was possible.
