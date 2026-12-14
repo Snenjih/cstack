@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Creates pull requests, makes existing ones easy to review and checks for merge conflicts. Use for "create a PR", "make this easy to review", "clean up the PR", "clean up commits", "check for conflicts" or when a PR text is written.
+description: Creates pull requests, makes existing ones easy to review and checks for merge conflicts. Use for "create a PR", "make this easy to review", "clean up the PR", "clean up commits", "check for conflicts", the German "mach einen PR", "PR aufräumen", "Commits aufräumen", "Konflikte prüfen", or when a PR text is written.
 argument-hint: <create | revise | check conflicts> [PR number or URL]
 ---
 

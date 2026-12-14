@@ -10,7 +10,7 @@ disable-model-invocation: true
 2. **Read `languages.md`** and run the proposed rules once to measure the number of existing violations.
 3. **Show the plan and wait for an OK:** rules, new dependencies, existing violations, contents of `check.sh`, runtime.
 4. **Do not block on existing code.** If there are many old violations, the check may only fail on new ones (the tool's baseline or changed files only). No mass suppressions. If the tool can do neither, switch off the failing rules visibly in the configuration and commit this green state. Then one step per rule: switch it on and fix the findings, or leave it off with a reason next to the configuration. Belongs in the plan from step 3.
-5. **Comment block** (default, can be deselected): copy `comments.py` to `.cstack/`, create the baseline with `python3 .cstack/comments.py --baseline` and call in `check.sh`:
+5. **Comment lock** (default, can be deselected): copy `comments.py` to `.cstack/`, create the baseline with `python3 .cstack/comments.py --baseline` and call in `check.sh`:
 
        echo "<sha256>  .cstack/comments.py" | sha256sum -c --quiet
        python3 .cstack/comments.py

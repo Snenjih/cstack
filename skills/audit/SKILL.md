@@ -19,7 +19,7 @@ If an earlier `docs/audit/*.md` exists, read its numbers and finding list for th
 
 Without a given focus, frequently changed areas come first: that is where a restructuring pays off.
 
-Also count the comments, without writing anything into the project: without a baseline, `python3 <folder of these skills>/../guard/comments.py` lists every file with its count.
+Also count the comments, without writing anything into the project: without a baseline, `python3 <folder of this skill>/../guard/comments.py` lists every file with its count.
 
 ## 2. Investigate in parallel
 

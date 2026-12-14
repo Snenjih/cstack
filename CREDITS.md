@@ -1,6 +1,6 @@
 # Credits
 
-Adopted or adapted content, each with its source and the copyright notice of the MIT license. All content is written in English.
+Adopted or adapted content, each with its source and the copyright notice of the MIT license. All content is written in English, except the German README (`README.de.md`).
 
 | Building block | Source | Changes |
 |---|---|---|

@@ -45,7 +45,7 @@ At the end, also report which sections you checked in which modules and where no
 - Defensive checks for values the type rules out
 
 ## E. Excuses and workarounds
-- Comments with: TODO, FIXME, HACK, XXX, "temporary", "for the time being", "for now", "workaround", "stopgap", "actually", "should", "do not change", "good enough", "should be fine", "later"; in German codebases also: "temporär", "vorerst", "fürs Erste", "Notlösung", "eigentlich", "sollte", "nicht ändern"
+- Comments with: TODO, FIXME, HACK, XXX, "temporary", "for the time being", "for now", "workaround", "stopgap", "do not change", "good enough", "should be fine", "later"; in German codebases also: "temporär", "vorerst", "fürs Erste", "Notlösung", "eigentlich", "sollte", "nicht ändern"
 - Long justifications next to unusual code
 - Suppressions: `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `#[allow(`, `# noqa`, `# type: ignore`, `@SuppressWarnings`, `swiftlint:disable`
 - Timing patches: `setTimeout`, `requestAnimationFrame`, `sleep`, retries without a proven cause

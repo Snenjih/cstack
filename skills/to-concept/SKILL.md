@@ -17,7 +17,7 @@ The concept is the source of truth for the target state. An agent without prior 
 
 ## 1. Collect evidence
 
-Split the undertaking into areas and have one agent each investigate the current state in the code: files with line counts, types, data model, flows, duplicates, bugs, tests, `file:line`. For large undertakings each puts a partial report under `<concept folder>/<topic>-analysis/`. Research outside role models and libraries, with source. The code is the truth, not the documentation.
+Split the undertaking into areas and have one agent each investigate the current state in the code: files with line counts, types, data model, flows, duplicates, bugs, tests, `file:line`. For large undertakings each puts a partial report under `<concept folder>/<topic>-analysis/`. Research external prior art and libraries, with source. The code is the truth, not the documentation.
 
 ## 2. Write
 

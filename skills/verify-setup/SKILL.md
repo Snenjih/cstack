@@ -31,7 +31,7 @@ If the project does not start this way, fix or report that first. If only a file
 - **Limits:** what cannot be verified here
 - **Helper scripts:** executable, with the call shown
 
-Plus `features/README.md` (index, shared preconditions) and `features/<name>.md` for the three to five most important functions, structured like `feature-example.md`. Each names **all** entry points. If a precondition is missing for a path, it reports that path as failed and the reason is listed under pitfalls. A path is never weakened so that it passes, and an entry point never counts as verified because another one worked.
+Plus `features/README.md` (index, shared preconditions) and `features/<name>.md` for the three to five most important functions, structured like `feature-example.md`. Each names **all** entry points. If a precondition is missing for a path, it reports that path as not met and the reason is listed under pitfalls. A path is never weakened so that it passes, and an entry point never counts as verified because another one worked.
 
 ## 3. Prove
 
